@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Platform Router</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap');
+
+  :root{
+    --bg:#000000;
+    --surface:#141414;
+    --surface-2:#1E1E1E;
+    --line:#333333;
+    --text:#EDEAF6;
+    --muted:#9691AA;
+    --violet:#7C6AE8;
+    --violet-dim:#4A4270;
+    --amber:#F2A65A;
+    --claude:#C97B4A;
+    --openai:#74AA9C;
+    --gemini:#6B8CCE;
+    --perplexity:#B084E8;
+  }
+
+  *{box-sizing:border-box;}
+  html{background:var(--bg);}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'IBM Plex Mono', monospace;
+    min-height:100vh;
+    padding:32px 16px;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001s !important; transition-duration:0.001s !important;}
+  }
+
+  .wrap{ max-width:720px; margin:0 auto; }
+
+  .masthead{ margin-bottom:28px; position:relative; }
+  .about-btn{
+    all:unset; cursor:pointer; position:absolute; top:0; right:0;
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.08em;
+    color:var(--muted); border:1px solid var(--line); border-radius:20px;
+    padding:6px 14px; transition:color 0.15s ease, border-color 0.15s ease;
+  }
+  .about-btn:hover{ color:var(--text); border-color:var(--violet); }
+
+  .modal-backdrop{
+    display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75);
+    z-index:100; padding:24px 16px; overflow-y:auto;
+  }
+  .modal-backdrop.open{ display:block; animation:fadeIn 0.2s ease; }
+  .modal{
+    max-width:640px; margin:20px auto; background:var(--surface);
+    border:1px solid var(--line); border-radius:14px; padding:28px; position:relative;
+  }
+  .modal-close{
+    all:unset; cursor:pointer; position:absolute; top:16px; right:20px;
+    font-size:18px; color:var(--muted); line-height:1;
+  }
+  .modal-close:hover{ color:var(--text); }
+  .modal h2{
+    font-family:'Fraunces', serif; font-weight:500; font-size:22px;
+    color:#B4AECB; margin:0 0 4px 0;
+  }
+  .modal h3{
+    font-family:'Fraunces', serif; font-weight:500; font-size:15px;
+    color:var(--violet); margin:20px 0 8px 0;
+  }
+  .modal p, .modal li{ font-size:12.5px; line-height:1.7; color:var(--text); }
+  .modal ul{ padding-left:18px; margin:6px 0; }
+  .modal .dim{ color:var(--muted); }
+
+  .eyebrow{
+    font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--violet); margin-bottom:8px;
+  }
+  .title{
+    font-family:'Fraunces', serif; font-weight:500; font-size:26px;
+    color:#B4AECB; margin:0 0 8px 0; line-height:1.25;
+  }
+  .subtitle{ font-size:13px; color:var(--muted); line-height:1.6; max-width:56ch; }
+  .snapshot-line{ font-size:10.5px; color:var(--muted); margin-top:10px; letter-spacing:0.03em; }
+  .snapshot-line b{ color:var(--text); }
+
+  .card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:26px;
+    margin-bottom:20px;
+  }
+
+  /* provider strip */
+  .strip{ display:flex; gap:6px; margin-bottom:6px; }
+  .seg{ flex:1; height:4px; border-radius:2px; background:var(--line); transition:background 0.4s ease; }
+  .seg.lit{ opacity:0.9; }
+  .seg-label{ display:flex; justify-content:space-between; margin-bottom:24px; }
+  .seg-label span{ font-size:9px; letter-spacing:0.06em; color:var(--muted); text-transform:uppercase; }
+
+  .step{ display:none; }
+  .step.active{ display:block; animation:fadeIn 0.28s ease; }
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+
+  h2.q{
+    font-family:'Fraunces', serif; font-weight:500; font-size:21px;
+    color:#B4AECB; margin:0 0 20px 0; line-height:1.3;
+  }
+  .step-tag{ font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--violet); margin-bottom:10px; }
+
+  .options{ display:flex; flex-direction:column; gap:10px; }
+  button.opt{
+    all:unset; box-sizing:border-box; display:flex; align-items:center; gap:14px;
+    padding:15px 18px; background:var(--surface-2); border:1px solid var(--line); border-radius:10px;
+    cursor:pointer; font-family:'IBM Plex Mono', monospace; font-size:14px; color:var(--text);
+    transition:border-color 0.15s ease, transform 0.1s ease;
+  }
+  button.opt:hover{ border-color:var(--violet); }
+  button.opt:active{ transform:scale(0.99); }
+  .opt-tag{ font-size:11px; color:var(--violet); min-width:14px; }
+
+  .back{
+    all:unset; cursor:pointer; font-size:11px; color:var(--muted);
+    letter-spacing:0.06em; margin-bottom:16px; display:inline-block;
+  }
+  .back:hover{ color:var(--text); }
+
+  /* result */
+  .result-provider{ font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--amber); margin-bottom:8px; }
+  .result-name{ font-family:'Fraunces', serif; font-weight:600; font-size:28px; margin:0 0 14px 0; color:var(--text); line-height:1.2; }
+  .result-why{
+    font-size:13.5px; line-height:1.65; color:var(--text); background:var(--surface-2);
+    border-left:2px solid var(--amber); padding:14px 16px; border-radius:0 8px 8px 0; margin-bottom:12px;
+  }
+  .result-alt{ font-size:12.5px; line-height:1.6; color:var(--muted); margin-bottom:18px; }
+
+  .restart{
+    all:unset; cursor:pointer; font-size:12px; letter-spacing:0.06em; color:var(--violet);
+    border-bottom:1px solid var(--violet-dim); padding-bottom:2px;
+  }
+  .restart:hover{ color:var(--amber); border-color:var(--amber); }
+
+  /* tables */
+  table{ width:100%; border-collapse:collapse; font-size:12px; margin:14px 0; }
+  th{
+    text-align:left; font-size:10px; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--muted); padding:8px 10px; border-bottom:1px solid var(--line);
+  }
+  td{ padding:9px 10px; border-bottom:1px solid var(--line); color:var(--text); vertical-align:top; }
+  tr:last-child td{ border-bottom:none; }
+  .dot{ display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:6px; }
+  .note-col{ color:var(--muted); font-size:11.5px; }
+  .provider-link{ color:inherit; text-decoration:none; border-bottom:1px dotted var(--muted); }
+  .provider-link:hover{ border-color:var(--amber); }
+  .pricing-link{ color:var(--muted); font-size:10px; text-decoration:none; border-bottom:1px dotted var(--muted); }
+  .pricing-link:hover{ color:var(--amber); border-color:var(--amber); }
+
+  /* chart */
+  .chart-label{ font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); margin:18px 0 10px 0; }
+  .bar-row{ display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+  .bar-name{ width:150px; font-size:11px; color:var(--text); flex-shrink:0; }
+  .bar-track{ flex:1; background:var(--line); border-radius:4px; height:16px; overflow:hidden; }
+  .bar-fill{ height:100%; border-radius:4px; transition:width 0.5s ease; }
+  .bar-val{ font-size:10px; color:var(--muted); width:74px; text-align:right; flex-shrink:0; }
+
+  .fineprint{
+    font-size:11px; line-height:1.6; color:var(--muted); background:var(--surface-2);
+    border:1px dashed var(--line); border-radius:8px; padding:12px 14px; margin-top:16px;
+  }
+  .fineprint b{ color:var(--text); }
+  .methodology-link{
+    all:unset; cursor:pointer; font-size:11px; color:var(--violet);
+    border-bottom:1px solid var(--violet-dim);
+  }
+  .methodology-link:hover{ color:var(--amber); border-color:var(--amber); }
+
+  /* reference section */
+  .ref-heading{
+    font-family:'Fraunces', serif; font-weight:500; font-size:19px; color:#B4AECB;
+    margin:0 0 6px 0;
+  }
+  .ref-sub{ font-size:12px; color:var(--muted); margin-bottom:18px; line-height:1.6; }
+  .provider-block{ margin-bottom:22px; }
+  .provider-title{
+    font-size:12px; letter-spacing:0.1em; text-transform:uppercase; font-weight:600;
+    margin-bottom:8px; display:flex; align-items:center;
+  }
+  .provider-note{ font-size:11.5px; color:var(--muted); line-height:1.6; margin:2px 0 8px 0; max-width:60ch; }
+  .asterisk-note{ font-size:11px; color:var(--muted); margin-top:10px; line-height:1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="masthead">
+    <button class="about-btn" id="aboutBtn">ⓘ ABOUT</button>
+    <div class="eyebrow">Route → Result</div>
+    <h1 class="title">Which AI platform, right now?</h1>
+    <div class="subtitle">Tell us the job and how much is riding on it — two quick taps gets you to Claude, ChatGPT, Gemini, or Perplexity, whichever fits best for what you're doing.</div>
+    <div class="snapshot-line">Snapshot: <b>Jul 18, 2026</b> · Last reviewed: <b>Jul 18, 2026</b></div>
+  </div>
+
+  <div class="card">
+    <div class="strip" id="strip">
+      <div class="seg" data-p="claude" style="background:var(--line)"></div>
+      <div class="seg" data-p="openai" style="background:var(--line)"></div>
+      <div class="seg" data-p="gemini" style="background:var(--line)"></div>
+      <div class="seg" data-p="perplexity" style="background:var(--line)"></div>
+    </div>
+    <div class="seg-label">
+      <span>Claude</span><span>ChatGPT</span><span>Gemini</span><span>Perplexity</span>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="step active" id="step1">
+      <div class="step-tag">01 — What's the job</div>
+      <h2 class="q">What's this project mostly about?</h2>
+      <div class="options">
+        <button class="opt" data-cat="writing"><span class="opt-tag">→</span>Writing — a draft, letter, policy, article, song</button>
+        <button class="opt" data-cat="build"><span class="opt-tag">→</span>Building — code, an app, an automation</button>
+        <button class="opt" data-cat="think"><span class="opt-tag">→</span>Untangling — research, a hard or messy problem</button>
+        <button class="opt" data-cat="research"><span class="opt-tag">→</span>Live web research — need current facts, sources, citations</button>
+        <button class="opt" data-cat="quick"><span class="opt-tag">→</span>Quick and routine — sorting, tagging, a fast answer</button>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step" id="step2">
+      <button class="back" id="backBtn">← back</button>
+      <div class="step-tag">02 — Depth</div>
+      <h2 class="q" id="step2Prompt"></h2>
+      <div class="options" id="step2Options"></div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="step" id="stepResult">
+      <button class="back" id="restartTop">← start over</button>
+      <div class="result-provider" id="resultProvider">Route to</div>
+      <div class="result-name" id="resultName"></div>
+      <div class="result-why" id="resultWhy"></div>
+      <div class="result-alt" id="resultAlt"></div>
+
+      <div class="chart-label">Fit for this task — best to next-best</div>
+      <div id="fitArea"></div>
+
+      <div class="chart-label" id="chartLabel">Context window (K tokens)</div>
+      <div id="chartArea"></div>
+
+      <table id="resultTable"></table>
+
+      <div class="fineprint">
+        <b>If your focus shifts mid-task</b> — the writing turns into a coding problem, or the quick lookup becomes a research deep-dive — come back and re-run this.
+        <br><br><button class="methodology-link" id="methLink">→ Methodology &amp; limits (fit bands, 🌍, ✓ FREE, pricing tiers)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL REFERENCE -->
+  <div class="card">
+    <div class="ref-heading">Full lineup, for reference</div>
+    <div class="ref-sub">Snapshot: Jul 18, 2026 · Last reviewed: Jul 18, 2026. Price shown as tier ($ / $$ / $$$) with a link to each provider's live pricing — exact per-token rates change too often to mirror reliably here.</div>
+    <div id="referenceArea"></div>
+  </div>
+
+  <!-- ABOUT MODAL -->
+  <div class="modal-backdrop" id="aboutModal">
+    <div class="modal">
+      <button class="modal-close" id="aboutClose">✕</button>
+      <h2>Model Router</h2>
+      <p class="dim">Snapshot: July 18, 2026 · Last reviewed: July 18, 2026 · Reviewed monthly</p>
+
+      <h3>What it does</h3>
+      <p>Answer two quick questions — what the job is, and how high-stakes it is — and get routed to the right platform among the four this tool covers: Claude, ChatGPT, Gemini, and Perplexity.</p>
+      <ul>
+        <li><b>Fit chart</b> — every contender among the four platforms covered, ranked best to next-best, so if the top pick is behind a subscription you don't have, the fallback is right there.</li>
+        <li><b>🌍</b> — the lightest model that still genuinely gets the job done. Read this as sufficiency, not environmental accounting: no provider publishes per-query energy or water figures, so this can't and doesn't claim to measure actual resource use — it just flags when you don't need the biggest model for the job.</li>
+        <li><b>✓ FREE</b> — usable on that provider's free tier, with usage limits. Free access changes often; verify before counting on it.</li>
+        <li><b>Tables &amp; context chart</b> — the specs behind the pick: context size, relative price tier, what each model is best for.</li>
+      </ul>
+
+      <h3>Why these four?</h3>
+      <p>Each represents a distinct decision axis. Claude, ChatGPT, and Gemini are the three frontier general-purpose ecosystems — the ones most people are choosing between. Perplexity is different by design: search-grounded, citation-first, fundamentally a different kind of tool. That's the juxtaposition that matters for routing you to the right answer.</p>
+
+      <h3>Other options available</h3>
+      <p>Grok, Llama, Qwen, DeepSeek, Meta AI, and Mistral, among others. Open-weight models like Llama and Qwen can also be run locally, which for cost-sensitive or privacy-sensitive work can be the right answer — just outside this tool's scope for now.</p>
+
+      <h3>Methodology &amp; limits</h3>
+      <p>Every model, price tier, and context-window figure comes from provider documentation, official announcements, or well-corroborated reporting — never estimated. Anything that couldn't be confirmed is flagged in that provider's notes rather than guessed.</p>
+      <p>Fit is shown as a band (<b>Strong fit</b> / <b>Workable</b> / <b>Limited fit</b>), not a numeric score — it's an informed judgment call from published positioning and benchmark claims, not measured data, and a number would suggest more precision than that supports. Where providers actively dispute who's ahead, the tool says so instead of picking a side.</p>
+      <p>Prices are shown as relative tiers ($ / $$ / $$$) with a link to each provider's live pricing page, since exact per-token rates are the fastest-changing field here and the one most likely to go stale between reviews.</p>
+      <p><b>Refresh cycle:</b> reviewed monthly for new model releases; pricing and positioning checked at the same time but may lag reality between reviews. Treat any snapshot as a strong starting point, not a permanent record — for cost-sensitive or high-stakes decisions, check the provider's current docs.</p>
+
+      <h3>Tips</h3>
+      <p>If your focus shifts mid-task — writing becomes coding, a quick lookup becomes deep research — hit "start over" and re-run. The right platform for one stage is often wrong for the next.</p>
+      <p class="dim">Runs entirely in your browser. Nothing you enter is saved or sent anywhere.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const PCOLOR = { Claude:'var(--claude)', OpenAI:'var(--openai)', Gemini:'var(--gemini)', Perplexity:'var(--perplexity)' };
+
+  const CATALOG = {
+    writing: {
+      stakesQ: "How high-stakes is this piece of writing?",
+      stakes: [
+        {key:'draft', label:'Low stakes — just want it fast, I\'ll edit anyway'},
+        {key:'final', label:'It matters — needs to hold up, be sharp, be accurate'},
+        {key:'max', label:'As good as it can possibly get, cost isn\'t the concern'}
+      ],
+      results: {
+        draft: { provider:'Claude', model:'Claude Sonnet 5', why:"You want words on the page fast, not a masterpiece yet. Sonnet 5 handles tone and structure for a real first draft without the overhead.", alt:'',
+          fits:[
+            {provider:'Claude', model:'Sonnet 5', score:95, free:true},
+            {provider:'OpenAI', model:'GPT-5.6 Terra', score:88},
+            {provider:'Gemini', model:'Gemini 3.5 Flash', score:82, free:true},
+            {provider:'OpenAI', model:'GPT-5.5 Instant', score:75, free:true},
+            {provider:'Claude', model:'Haiku 4.5', score:65, eco:true, free:true}
+          ] },
+        final: { provider:'Claude', model:'Claude Opus 4.8', why:"Language that has to hold up — public, official, or persuasive — benefits from tighter reasoning about what a sentence actually implies.", alt:'Gemini 3.1 Pro and GPT-5.6 Terra are close alternatives, especially for writing that leans on dense facts or figures.',
+          fits:[
+            {provider:'Claude', model:'Opus 4.8', score:95},
+            {provider:'Gemini', model:'Gemini 3.1 Pro', score:88},
+            {provider:'OpenAI', model:'GPT-5.6 Terra', score:86},
+            {provider:'Claude', model:'Sonnet 5', score:80, eco:true, free:true},
+            {provider:'OpenAI', model:'GPT-5.6 Sol', score:78}
+          ] },
+        max: { provider:'Claude', model:'Claude Fable 5', why:"For the piece you'd otherwise hand to your sharpest editor — where wording choices carry real weight and it's worth the premium.", alt:'GPT-5.6 Sol is the closest rival at this tier if you want a second opinion.',
+          fits:[
+            {provider:'Claude', model:'Fable 5', score:95},
+            {provider:'OpenAI', model:'GPT-5.6 Sol', score:90},
+            {provider:'Claude', model:'Opus 4.8', score:85, eco:true},
+            {provider:'Gemini', model:'Gemini 3.1 Pro (Deep Think)', score:82},
+            {provider:'OpenAI', model:'GPT-5.6 Terra', score:74}
+          ] }
+      },
+      table: [
+        {provider:'Claude', model:'Sonnet 5', ctxLabel:'1M', ctxK:1000, price:'$2–3 / $10–15', note:'Everyday drafting'},
+        {provider:'Claude', model:'Opus 4.8', ctxLabel:'1M', ctxK:1000, price:'$5 / $25', note:'Polished, higher-stakes writing'},
+        {provider:'Claude', model:'Fable 5', ctxLabel:'1M', ctxK:1000, price:'$10 / $50', note:'Highest-stakes language work'},
+        {provider:'OpenAI', model:'GPT-5.6 Terra', ctxLabel:'~1.05M', ctxK:1050, price:'$2.50 / $15', note:'Balanced everyday writing'},
+        {provider:'OpenAI', model:'GPT-5.6 Sol', ctxLabel:'~1.05M', ctxK:1050, price:'$5 / $30', note:'Frontier writing & reasoning'},
+        {provider:'Gemini', model:'Gemini 3.1 Pro', ctxLabel:'~1M', ctxK:1000, price:'$2 / $12*', note:'Strong for fact-dense writing'}
+      ]
+    },
+    build: {
+      stakesQ: "How high-stakes is this build?",
+      stakes: [
+        {key:'draft', label:'Low stakes — quick script, I\'ll iterate'},
+        {key:'final', label:'It matters — production code, needs to be right'},
+        {key:'max', label:'The hardest version of this — long, complex, expensive to get wrong'}
+      ],
+      results: {
+        draft: { provider:'Gemini', model:'Gemini 3.5 Flash', why:"Near-frontier coding quality at Flash-tier cost and speed — good for iterating fast, especially across large codebases.", alt:'Claude Sonnet 5 is equally strong if you\'re already working inside Claude Code.',
+          fits:[
+            {provider:'Gemini', model:'Gemini 3.5 Flash', score:94, eco:true, free:true},
+            {provider:'Claude', model:'Sonnet 5', score:92, free:true},
+            {provider:'OpenAI', model:'GPT-5.6 Luna', score:82},
+            {provider:'Gemini', model:'Gemini 3.1 Flash-Lite', score:68},
+            {provider:'Claude', model:'Haiku 4.5', score:64, free:true}
+          ] },
+        final: { provider:'Claude', model:'Claude Opus 4.8', why:"The reliable pick for architecture decisions, multi-file logic, and sessions where you need to trust the output.", alt:'GPT-5.6 Terra is a capable, cheaper alternative for the same tier of work.',
+          fits:[
+            {provider:'Claude', model:'Opus 4.8', score:94},
+            {provider:'OpenAI', model:'GPT-5.6 Terra', score:89},
+            {provider:'Gemini', model:'Gemini 3.5 Flash', score:87},
+            {provider:'Claude', model:'Sonnet 5', score:85, eco:true, free:true},
+            {provider:'OpenAI', model:'GPT-5.6 Sol', score:84}
+          ] },
+        max: { provider:'Multiple', model:'Contested — try two head-to-head', why:"This is a genuine three-way fight right now. OpenAI claims GPT-5.6 Sol edges out Fable 5 on its own Coding Agent Index; Anthropic's data has Fable 5 ahead on long-horizon reliability. Gemini 3.5 Flash is competitive too, especially on huge codebases via its context window.", alt:'Worth running your actual task on two of these before committing — benchmark claims here shift monthly.',
+          fits:[
+            {provider:'OpenAI', model:'GPT-5.6 Sol', score:93},
+            {provider:'Claude', model:'Fable 5', score:93},
+            {provider:'Gemini', model:'Gemini 3.5 Flash', score:87, eco:true, free:true},
+            {provider:'Claude', model:'Opus 4.8', score:85},
+            {provider:'OpenAI', model:'GPT-5.6 Terra', score:80}
+          ] }
+      },
+      table: [
+        {provider:'Gemini', model:'Gemini 3.5 Flash', ctxLabel:'~1M', ctxK:1000, price:'Flash-tier (check current)', note:'Huge codebases, fast iteration'},
+        {provider:'Claude', model:'Sonnet 5', ctxLabel:'1M', ctxK:1000, price:'$2–3 / $10–15', note:'Everyday production coding'},
+        {provider:'Claude', model:'Opus 4.8', ctxLabel:'1M', ctxK:1000, price:'$5 / $25', note:'Architecture, long agent runs'},
+        {provider:'OpenAI', model:'GPT-5.6 Terra', ctxLabel:'~1.05M', ctxK:1050, price:'$2.50 / $15', note:'Balanced coding workhorse'},
+        {provider:'OpenAI', model:'GPT-5.6 Sol', ctxLabel:'~1.05M', ctxK:1050, price:'$5 / $30', note:'Claims top coding-agent benchmark'},
+        {provider:'Claude', model:'Fable 5', ctxLabel:'1M', ctxK:1000, price:'$10 / $50', note:'Long-horizon agentic coding'}
+      ]
+    },
+    think: {
+      stakesQ: "How high-stakes is this reasoning?",
+      stakes: [
+        {key:'draft', label:'Low stakes — first pass at shaping the problem'},
+        {key:'final', label:'It matters — the conclusion actually gets used'},
+        {key:'max', label:'The hardest version — I\'d want a second opinion if I could get one'}
+      ],
+      results: {
+        draft: { provider:'Claude', model:'Claude Sonnet 5', why:"A solid first pass at untangling a messy problem — well within its range.", alt:'',
+          fits:[
+            {provider:'Claude', model:'Sonnet 5', score:93, free:true},
+            {provider:'OpenAI', model:'GPT-5.6 Terra', score:88},
+            {provider:'Gemini', model:'Gemini 3.5 Flash', score:86, eco:true, free:true},
+            {provider:'Perplexity', model:'Sonar Reasoning Pro', score:72},
+            {provider:'OpenAI', model:'GPT-5.6 Luna', score:70}
+          ] },
+        final: { provider:'Claude', model:'Claude Opus 4.8', why:"Built for careful multi-step reasoning where a wrong conclusion actually costs you.", alt:'Gemini 3.1 Pro (with Deep Think enabled) is a strong alternative for research-grade problems.',
+          fits:[
+            {provider:'Claude', model:'Opus 4.8', score:94},
+            {provider:'Gemini', model:'Gemini 3.1 Pro (Deep Think)', score:90},
+            {provider:'OpenAI', model:'GPT-5.6 Sol', score:88},
+            {provider:'Claude', model:'Sonnet 5', score:82, eco:true, free:true},
+            {provider:'Perplexity', model:'Sonar Reasoning Pro', score:70}
+          ] },
+        max: { provider:'Multiple', model:'Frontier reasoning, cross-checked', why:"Claude Fable 5, Gemini 3.1 Pro's Deep Think mode, and GPT-5.6 Sol are all positioned as frontier reasoning options right now — none has a clean, settled lead.", alt:'For genuinely high-stakes calls, Perplexity\'s Model Council (Max plan) runs Claude, GPT, and Gemini in parallel and shows you exactly where they disagree — the closest thing to a second opinion.',
+          fits:[
+            {provider:'Claude', model:'Fable 5', score:93},
+            {provider:'Gemini', model:'Gemini 3.1 Pro (Deep Think)', score:92},
+            {provider:'OpenAI', model:'GPT-5.6 Sol', score:92},
+            {provider:'Perplexity', model:'Model Council (Max)', score:88},
+            {provider:'Claude', model:'Opus 4.8', score:84, eco:true}
+          ] }
+      },
+      table: [
+        {provider:'Claude', model:'Opus 4.8', ctxLabel:'1M', ctxK:1000, price:'$5 / $25', note:'Careful multi-step reasoning'},
+        {provider:'Claude', model:'Fable 5', ctxLabel:'1M', ctxK:1000, price:'$10 / $50', note:'Frontier reasoning ceiling'},
+        {provider:'Gemini', model:'Gemini 3.1 Pro (Deep Think)', ctxLabel:'~1M', ctxK:1000, price:'$2 / $12*+', note:'Research-grade, large context'},
+        {provider:'OpenAI', model:'GPT-5.6 Sol', ctxLabel:'~1.05M', ctxK:1050, price:'$5 / $30', note:'Frontier reasoning contender'},
+        {provider:'Perplexity', model:'Model Council', ctxLabel:'—', ctxK:0, price:'Included with Max ($200/mo)', note:'Runs 3 models in parallel, surfaces disagreement'}
+      ]
+    },
+    research: {
+      stakesQ: "How deep does this research need to go?",
+      stakes: [
+        {key:'quick', label:'Quick fact-check — one clean, cited answer'},
+        {key:'broad', label:'Broader coverage — several sources, more context'},
+        {key:'exhaustive', label:'Exhaustive — a full report worth waiting for'}
+      ],
+      results: {
+        quick: { provider:'Perplexity', model:'Sonar', why:"Fast, cited, cheap — built for exactly this. Perplexity is an answer engine, not a chatbot: every response comes with citations so you can check the sources yourself.", alt:'',
+          fits:[
+            {provider:'Perplexity', model:'Sonar', score:95, eco:true, free:true},
+            {provider:'Gemini', model:'Gemini 3.5 Flash (grounded)', score:82, free:true},
+            {provider:'OpenAI', model:'GPT-5.5 Instant (web)', score:80, free:true},
+            {provider:'Claude', model:'Sonnet 5 (web search)', score:78}
+          ] },
+        broad: { provider:'Perplexity', model:'Sonar Pro', why:"Wider retrieval and a larger context window for research that needs more than a one-line answer.", alt:'',
+          fits:[
+            {provider:'Perplexity', model:'Sonar Pro', score:94, eco:true},
+            {provider:'Perplexity', model:'Sonar Reasoning Pro', score:86},
+            {provider:'Claude', model:'Opus 4.8 (research)', score:82},
+            {provider:'Gemini', model:'Gemini 3.1 Pro (grounded)', score:82},
+            {provider:'OpenAI', model:'GPT-5.6 Terra (web)', score:78}
+          ] },
+        exhaustive: { provider:'Perplexity', model:'Sonar Deep Research', why:"Synthesizes across hundreds of sources into a full report — expect it to take real time to run.", alt:'For something high-stakes, Model Council (Perplexity Max) cross-checks Claude, GPT, and Gemini on the same question simultaneously.',
+          fits:[
+            {provider:'Perplexity', model:'Sonar Deep Research', score:94},
+            {provider:'OpenAI', model:'GPT-5.6 Sol (deep research)', score:87},
+            {provider:'Gemini', model:'Gemini Deep Research', score:86},
+            {provider:'Claude', model:'Claude Research (Opus 4.8)', score:85},
+            {provider:'Perplexity', model:'Model Council (Max)', score:83}
+          ] }
+      },
+      table: [
+        {provider:'Perplexity', model:'Sonar', ctxLabel:'128K', ctxK:128, price:'$1 / $1', note:'Fast, cited answers'},
+        {provider:'Perplexity', model:'Sonar Pro', ctxLabel:'200K', ctxK:200, price:'Check docs.perplexity.ai', note:'Deeper retrieval, more sources'},
+        {provider:'Perplexity', model:'Sonar Reasoning Pro', ctxLabel:'128K', ctxK:128, price:'Check docs.perplexity.ai', note:'Chain-of-thought + live search'},
+        {provider:'Perplexity', model:'Sonar Deep Research', ctxLabel:'—', ctxK:0, price:'Multi-component billing', note:'Exhaustive multi-source reports'}
+      ]
+    }
+  };
+
+  const QUICK_RESULT = {
+    provider:'Multiple', model:'Whichever platform you\'re already in',
+    why:"Claude Haiku 4.5, GPT-5.6 Luna, Gemini 3.1 Flash-Lite, and Perplexity Sonar all handle fast, routine, high-volume work well. Don't overthink the cheap stuff — pick whichever app is already open.",
+    alt:'',
+    fits:[
+      {provider:'OpenAI', model:'GPT-5.6 Luna', score:90},
+      {provider:'Claude', model:'Haiku 4.5', score:89, free:true},
+      {provider:'Gemini', model:'Gemini 3.1 Flash-Lite', score:88, eco:true},
+      {provider:'Perplexity', model:'Sonar', score:85, free:true}
+    ],
+    table: [
+      {provider:'Claude', model:'Haiku 4.5', ctxLabel:'~200K', ctxK:200, price:'$1 / $5', note:'Fast, cheap, reliable'},
+      {provider:'OpenAI', model:'GPT-5.6 Luna', ctxLabel:'~1.05M', ctxK:1050, price:'$1 / $6', note:'Fastest, cheapest new-gen GPT'},
+      {provider:'Gemini', model:'Gemini 3.1 Flash-Lite', ctxLabel:'~1M', ctxK:1000, price:'Lowest in Gemini lineup', note:'Low latency, high volume'},
+      {provider:'Perplexity', model:'Sonar', ctxLabel:'128K', ctxK:128, price:'$1 / $1', note:'If it needs to be grounded in the live web'}
+    ]
+  };
+
+  let category = null;
+  const step1 = document.getElementById('step1');
+  const step2 = document.getElementById('step2');
+  const stepResult = document.getElementById('stepResult');
+  const strip = document.getElementById('strip');
+  const segs = strip.querySelectorAll('.seg');
+
+  function providerVar(name){
+    return { Claude:'var(--claude)', OpenAI:'var(--openai)', Gemini:'var(--gemini)', Perplexity:'var(--perplexity)' }[name] || 'var(--muted)';
+  }
+
+  function lightStrip(providerName){
+    segs.forEach(seg=>{
+      const p = seg.dataset.p;
+      const match = (
+        (providerName === 'Claude' && p==='claude') ||
+        (providerName === 'OpenAI' && p==='openai') ||
+        (providerName === 'Gemini' && p==='gemini') ||
+        (providerName === 'Perplexity' && p==='perplexity')
+      );
+      seg.style.background = match ? 'var(--amber)' : 'var(--line)';
+    });
+    if(providerName === 'Multiple'){
+      segs.forEach(seg=>{ seg.style.background = 'var(--violet-dim)'; });
+    }
+  }
+
+  function bandFor(score){
+    if(score >= 90) return {label:'Strong fit', pct:100};
+    if(score >= 75) return {label:'Workable', pct:62};
+    return {label:'Limited fit', pct:32};
+  }
+
+  function renderFits(fits){
+    const area = document.getElementById('fitArea');
+    if(!fits || !fits.length){ area.innerHTML = ''; return; }
+    const sorted = [...fits].sort((a,b)=>b.score-a.score);
+    let html = '';
+    sorted.forEach((f,i)=>{
+      const isTop = i===0 || f.score===sorted[0].score;
+      const band = bandFor(f.score);
+      const eco = f.eco ? ' <span title="Lightest model that still gets this job done — a sufficiency call, not a measured resource comparison">🌍</span>' : '';
+      const free = f.free ? ' <span style="color:var(--openai); font-size:9px; letter-spacing:0.04em;" title="Usable on this provider\'s free tier (with usage limits)">✓ FREE</span>' : '';
+      html += `<div class="bar-row">
+        <div class="bar-name">${f.provider} — ${f.model}${eco}${free}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${band.pct}%; background:${isTop ? 'var(--amber)' : providerVar(f.provider)}; ${isTop?'':'opacity:0.75;'}"></div></div>
+        <div class="bar-val">${band.label}</div>
+      </div>`;
+    });
+    area.innerHTML = html;
+  }
+
+  function renderChart(rows){
+    const area = document.getElementById('chartArea');
+    const maxK = Math.max(...rows.map(r=>r.ctxK), 1);
+    let html = '';
+    rows.forEach(r=>{
+      if(r.ctxK === 0) return;
+      const pct = Math.max((r.ctxK / maxK) * 100, 4);
+      html += `<div class="bar-row">
+        <div class="bar-name">${r.provider} — ${r.model}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:${providerVar(r.provider)}"></div></div>
+        <div class="bar-val">${r.ctxLabel}</div>
+      </div>`;
+    });
+    area.innerHTML = html;
+  }
+
+  const PROVIDER_LINKS = {
+    Claude: { product:'https://claude.ai/', pricing:'https://www.anthropic.com/pricing' },
+    OpenAI: { product:'https://chatgpt.com/', pricing:'https://openai.com/chatgpt/pricing/' },
+    Gemini: { product:'https://gemini.google.com/', pricing:'https://one.google.com/about/plans' },
+    Perplexity: { product:'https://www.perplexity.ai/', pricing:'https://www.perplexity.ai/pro' }
+  };
+
+  const PRICE_TIER = {
+    'Claude Fable 5':'$$$', 'Fable 5':'$$$',
+    'Claude Opus 4.8':'$$', 'Opus 4.8':'$$',
+    'Claude Sonnet 5':'$$', 'Sonnet 5':'$$',
+    'Claude Haiku 4.5':'$', 'Haiku 4.5':'$',
+    'Claude Mythos 5':'restricted',
+    'GPT-5.6 Sol':'$$$',
+    'GPT-5.6 Terra':'$$',
+    'GPT-5.6 Luna':'$',
+    'GPT-5.5 Instant':'$',
+    'ChatGPT Work (agent)':'$$$',
+    'Gemini 3.1 Pro (Deep Think)':'$$$',
+    'Gemini 3.1 Pro':'$$',
+    'Gemini 3.5 Flash':'$',
+    'Gemini 3.1 Flash-Lite':'$',
+    'Sonar Deep Research':'$$$',
+    'Sonar Reasoning Pro':'$$',
+    'Sonar Pro':'$$',
+    'Sonar':'$',
+    'Model Council (Max)':'$$$',
+    'Model Council':'$$$'
+  };
+
+  function priceTier(modelName){
+    if(PRICE_TIER[modelName]) return PRICE_TIER[modelName];
+    const stripped = modelName.replace(/\s*\(.*?\)\s*/g,'').trim();
+    if(PRICE_TIER[stripped]) return PRICE_TIER[stripped];
+    for(const key in PRICE_TIER){ if(modelName.indexOf(key) === 0) return PRICE_TIER[key]; }
+    return '$$';
+  }
+
+  function renderTable(rows){
+    const t = document.getElementById('resultTable');
+    let html = `<tr><th>Platform</th><th>Model</th><th>Context</th><th>Price tier</th><th>Best for</th></tr>`;
+    rows.forEach(r=>{
+      const links = PROVIDER_LINKS[r.provider] || {};
+      const tier = priceTier(r.model);
+      const tierText = tier === 'restricted' ? 'Restricted' : tier;
+      html += `<tr>
+        <td><span class="dot" style="background:${providerVar(r.provider)}"></span><a href="${links.product||'#'}" target="_blank" rel="noopener" class="provider-link">${r.provider}</a></td>
+        <td>${r.model}</td>
+        <td>${r.ctxLabel}</td>
+        <td>${tierText}${links.pricing ? ` <a href="${links.pricing}" target="_blank" rel="noopener" class="pricing-link">pricing ↗</a>` : ''}</td>
+        <td class="note-col">${r.note}</td>
+      </tr>`;
+    });
+    t.innerHTML = html;
+  }
+
+  function showResult(res, tableRows){
+    document.getElementById('resultProvider').textContent = res.provider === 'Multiple' ? 'No single winner' : ('Route to ' + res.provider);
+    document.getElementById('resultName').textContent = res.model;
+    document.getElementById('resultWhy').textContent = res.why;
+    document.getElementById('resultAlt').textContent = res.alt || '';
+    renderFits(res.fits);
+    document.getElementById('chartLabel').style.display = tableRows.some(r=>r.ctxK>0) ? 'block' : 'none';
+    renderChart(tableRows);
+    renderTable(tableRows);
+    lightStrip(res.provider);
+    step1.classList.remove('active');
+    step2.classList.remove('active');
+    stepResult.classList.add('active');
+  }
+
+  document.querySelectorAll('#step1 .opt').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      category = btn.dataset.cat;
+      if(category === 'quick'){
+        showResult(QUICK_RESULT, QUICK_RESULT.table);
+        return;
+      }
+      const cat = CATALOG[category];
+      document.getElementById('step2Prompt').textContent = cat.stakesQ;
+      const optsWrap = document.getElementById('step2Options');
+      optsWrap.innerHTML = '';
+      cat.stakes.forEach(s=>{
+        const b = document.createElement('button');
+        b.className = 'opt';
+        b.innerHTML = `<span class="opt-tag">→</span>${s.label}`;
+        b.addEventListener('click', ()=>{
+          const res = cat.results[s.key];
+          showResult(res, cat.table);
+        });
+        optsWrap.appendChild(b);
+      });
+      step1.classList.remove('active');
+      step2.classList.add('active');
+    });
+  });
+
+  document.getElementById('backBtn').addEventListener('click', ()=>{
+    step2.classList.remove('active');
+    step1.classList.add('active');
+  });
+
+  function restart(){
+    stepResult.classList.remove('active');
+    step2.classList.remove('active');
+    step1.classList.add('active');
+    segs.forEach(seg=>{ seg.style.background = 'var(--line)'; });
+    category = null;
+  }
+  document.getElementById('restartTop').addEventListener('click', restart);
+
+  // ---- Static full reference ----
+  const REFERENCE = {
+    Claude: {
+      color:'var(--claude)',
+      note:'Disclosure: this tool was built with Claude. The routing logic treats all four platforms by the same standard, but you deserve to know that when weighing its calls.',
+      rows:[
+        {model:'Claude Fable 5', ctx:'1M', price:'$10 / $50', note:'Top public tier — long-horizon reasoning, agentic coding, vision'},
+        {model:'Claude Opus 4.8', ctx:'1M', price:'$5 / $25', note:'Complex agentic work, enterprise reasoning'},
+        {model:'Claude Sonnet 5', ctx:'1M', price:'$2–3 / $10–15', note:'Default for most everyday and production work'},
+        {model:'Claude Haiku 4.5', ctx:'~200K', price:'$1 / $5', note:'Fast, cheap, high-volume tasks'},
+        {model:'Claude Mythos 5', ctx:'1M', price:'Restricted access', note:'Project Glasswing partners only, not public'}
+      ]
+    },
+    OpenAI: {
+      color:'var(--openai)',
+      note:'ChatGPT is the app; GPT-5.x are the models inside it. The free tier runs GPT-5.5 Instant by default — the flagship models below are what paid plans and the API unlock.',
+      rows:[
+        {model:'GPT-5.6 Sol', ctx:'~1.05M', price:'$5 / $30', note:'Flagship — coding, cyber, complex professional work'},
+        {model:'GPT-5.6 Terra', ctx:'~1.05M', price:'$2.50 / $15', note:'Balanced intelligence and cost'},
+        {model:'GPT-5.6 Luna', ctx:'~1.05M', price:'$1 / $6', note:'Fastest, most cost-efficient of the new family'},
+        {model:'GPT-5.5 Instant', ctx:'~1M', price:'Default in ChatGPT app', note:'What most people get automatically; GPT-5.4 retires Jul 23, 2026'},
+        {model:'ChatGPT Work (agent)', ctx:'—', price:'Paid ChatGPT plans', note:'GPT-5.6-powered agent that executes whole workflows end-to-end'}
+      ]
+    },
+    Gemini: {
+      color:'var(--gemini)',
+      note:'Gemini per-token rates apply to prompts up to 200K tokens; longer prompts move to a higher long-context rate.',
+      rows:[
+        {model:'Gemini 3.1 Pro', ctx:'~1M (some report 2M)', price:'$2 / $12*', note:'Flagship reasoning, largest context, Deep Think mode for hardest problems'},
+        {model:'Gemini 3.5 Flash', ctx:'~1M', price:'Flash-tier (check current)', note:'Near-Pro coding & agent quality at Flash cost/speed'},
+        {model:'Gemini 3.1 Flash-Lite', ctx:'~1M', price:'Lowest in lineup', note:'Cheapest, lowest-latency option'}
+      ]
+    },
+    Perplexity: {
+      color:'var(--perplexity)',
+      note:'Different by design: every answer comes with citations to its sources. Its own Sonar models handle the searching; on paid plans you can also run Claude, GPT, and Gemini models inside it.',
+      rows:[
+        {model:'Sonar', ctx:'128K', price:'$1 / $1', note:'Fast, cited, everyday search-grounded answers'},
+        {model:'Sonar Pro', ctx:'200K', price:'Check docs.perplexity.ai', note:'Deeper retrieval, more sources per query'},
+        {model:'Sonar Reasoning Pro', ctx:'128K', price:'Check docs.perplexity.ai', note:'Chain-of-thought reasoning + live search'},
+        {model:'Sonar Deep Research', ctx:'—', price:'Multi-component billing', note:'Exhaustive reports across hundreds of sources'},
+        {model:'Model Council', ctx:'—', price:'Included with Max ($200/mo)', note:'Runs Claude, GPT, and Gemini in parallel, synthesizes'}
+      ]
+    }
+  };
+
+  function renderReference(){
+    const area = document.getElementById('referenceArea');
+    let html = '';
+    Object.keys(REFERENCE).forEach(provider=>{
+      const p = REFERENCE[provider];
+      const links = PROVIDER_LINKS[provider] || {};
+      html += `<div class="provider-block">
+        <div class="provider-title" style="color:${p.color}">
+          <span class="dot" style="background:${p.color}"></span>${provider}
+          <span style="margin-left:10px; font-weight:400;">
+            <a href="${links.product||'#'}" target="_blank" rel="noopener" class="provider-link" style="font-size:10px;">open ↗</a>
+            <a href="${links.pricing||'#'}" target="_blank" rel="noopener" class="pricing-link" style="margin-left:8px;">pricing ↗</a>
+          </span>
+        </div>
+        ${p.note ? `<div class="provider-note">${p.note}</div>` : ''}
+        <table>
+          <tr><th>Model</th><th>Context</th><th>Price tier</th><th>Note</th></tr>`;
+      p.rows.forEach(r=>{
+        const tier = priceTier(r.model);
+        const tierText = tier === 'restricted' ? 'Restricted' : tier;
+        html += `<tr><td>${r.model}</td><td>${r.ctx}</td><td>${tierText}</td><td class="note-col">${r.note}</td></tr>`;
+      });
+      html += `</table></div>`;
+    });
+    area.innerHTML = html;
+  }
+  renderReference();
+
+  // About modal
+  const aboutModal = document.getElementById('aboutModal');
+  document.getElementById('aboutBtn').addEventListener('click', ()=>{ aboutModal.classList.add('open'); });
+  document.getElementById('methLink').addEventListener('click', ()=>{ aboutModal.classList.add('open'); });
+  document.getElementById('aboutClose').addEventListener('click', ()=>{ aboutModal.classList.remove('open'); });
+  aboutModal.addEventListener('click', (e)=>{ if(e.target === aboutModal) aboutModal.classList.remove('open'); });
+</script>
+
+</body>
+</html>
