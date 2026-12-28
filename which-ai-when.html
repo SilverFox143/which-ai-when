@@ -70,7 +70,7 @@
     font-family:'Fraunces', serif; font-weight:500; font-size:15px;
     color:var(--violet); margin:20px 0 8px 0;
   }
-  .modal p, .modal li{ font-size:12.5px; line-height:1.7; color:var(--text); }
+  .modal p, .modal li{ font-size:13.5px; line-height:1.7; color:var(--text); }
   .modal ul{ padding-left:18px; margin:6px 0; }
   .modal .dim{ color:var(--muted); }
 
@@ -82,7 +82,7 @@
     font-family:'Fraunces', serif; font-weight:500; font-size:26px;
     color:#B4AECB; margin:0 0 8px 0; line-height:1.25;
   }
-  .subtitle{ font-size:13px; color:var(--muted); line-height:1.6; max-width:56ch; }
+  .subtitle{ font-size:14px; color:var(--muted); line-height:1.6; max-width:56ch; }
   .snapshot-line{ font-size:10.5px; color:var(--muted); margin-top:10px; letter-spacing:0.03em; }
   .snapshot-line b{ color:var(--text); }
 
@@ -123,13 +123,14 @@
   .opt-tag{ font-size:11px; color:var(--violet); min-width:14px; }
 
   .back{
-    all:unset; cursor:pointer; font-size:11px; color:var(--muted);
+    all:unset; cursor:pointer; font-size:13px; color:var(--muted);
     letter-spacing:0.06em; margin-bottom:16px; display:inline-block;
   }
   .back:hover{ color:var(--text); }
 
   /* result */
-  .result-provider{ font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--amber); margin-bottom:8px; }
+  .result-provider{ font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--amber); margin-bottom:8px; }
+  .result-name:focus{ outline:none; }
   .result-name{ font-family:'Fraunces', serif; font-weight:600; font-size:28px; margin:0 0 14px 0; color:var(--text); line-height:1.2; }
   .result-why{
     font-size:13.5px; line-height:1.65; color:var(--text); background:var(--surface-2);
@@ -189,7 +190,33 @@
     margin-bottom:8px; display:flex; align-items:center;
   }
   .provider-note{ font-size:11.5px; color:var(--muted); line-height:1.6; margin:2px 0 8px 0; max-width:60ch; }
-  @media (max-width:520px){ .card{ padding:18px; } table{ display:block; overflow-x:auto; } }
+  @media (max-width:520px){ .masthead .title{ margin-top:22px; } .card{ padding:18px; } table{ display:block; overflow-x:auto; } }
+  /* beginner result */
+  .free-line{ font-size:14px; line-height:1.6; color:var(--text); margin:0 0 16px 0; }
+  .btn{
+    all:unset; box-sizing:border-box; cursor:pointer; display:inline-block; text-align:center;
+    font-family:'IBM Plex Mono', monospace; font-size:14px; font-weight:600; padding:13px 20px;
+    border-radius:10px; background:var(--amber); color:#000;
+  }
+  .btn:hover{ filter:brightness(1.1); }
+  .btn.quiet{ background:transparent; color:var(--text); border:1px solid var(--violet); }
+  .try-label{ font-size:14px; font-weight:600; color:var(--text); margin:24px 0 6px 0; }
+  .try-hint{ font-size:13px; color:var(--muted); line-height:1.6; margin:0 0 10px 0; }
+  .prompt-box{
+    font-size:14px; line-height:1.65; color:var(--text); background:var(--surface-2);
+    border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:0 0 10px 0; overflow-wrap:anywhere;
+  }
+  .notes{ margin:24px 0 0 0; padding:0; list-style:none; }
+  .notes li{ font-size:13.5px; line-height:1.65; color:var(--text); padding:12px 0; border-top:1px solid var(--line); }
+  .notes b{ color:var(--amber); }
+  details.more{ margin-top:18px; border-top:1px solid var(--line); padding-top:4px; }
+  details.more > summary{ cursor:pointer; font-size:14px; color:#A99CF2; padding:12px 0; }
+  details.more > summary:hover{ color:var(--amber); }
+  .detail-text{ font-size:13px; line-height:1.65; color:var(--text); margin:6px 0 10px 0; }
+  .words dt{ font-size:13px; font-weight:600; color:var(--text); margin-top:10px; }
+  .words dd{ font-size:13px; line-height:1.6; color:var(--muted); margin:2px 0 0 0; }
+  :focus-visible, button.opt:focus-visible, .btn:focus-visible, .back:focus-visible, .about-btn:focus-visible, .modal-close:focus-visible, .methodology-link:focus-visible{ outline:2px solid var(--amber); outline-offset:3px; }
+
   .uc-tag{ color:var(--amber); font-size:9px; letter-spacing:0.04em; white-space:nowrap; }
   .gaps{ margin:4px 0 0 0; padding-left:18px; }
   .asterisk-note{ font-size:11px; color:var(--muted); margin-top:10px; line-height:1.6; }
@@ -199,11 +226,11 @@
 <div class="wrap">
 
   <div class="masthead">
-    <button class="about-btn" id="aboutBtn">ⓘ ABOUT</button>
+    <button class="about-btn" id="aboutBtn">About</button>
     <div class="eyebrow">Which AI When</div>
-    <h1 class="title">Which AI platform, right now?</h1>
-    <div class="subtitle">Tell us the job and how much is riding on it — two quick taps gets you to Claude, ChatGPT, Gemini, or Perplexity, whichever fits best for what you're doing.</div>
-    <div class="snapshot-line">Snapshot: <b>Dec 28, 2026</b> · Last reviewed: <b>Dec 28, 2026</b></div>
+    <h1 class="title">New to AI? Find out where to start.</h1>
+    <div class="subtitle">Tap what you need help with. You'll get one place to start for free and a first message to paste in.</div>
+    <div class="snapshot-line">Last checked: <b>Dec 28, 2026</b></div>
   </div>
 
   <div class="card">
@@ -219,21 +246,21 @@
 
     <!-- STEP 1 -->
     <div class="step active" id="step1">
-      <div class="step-tag">01 — What's the job</div>
-      <h2 class="q">What's this project mostly about?</h2>
+      <div class="step-tag">Question 1 of 2</div>
+      <h2 class="q">What do you want help with?</h2>
       <div class="options">
-        <button class="opt" data-cat="writing"><span class="opt-tag">→</span>Writing — a draft, letter, policy, article, song</button>
-        <button class="opt" data-cat="build"><span class="opt-tag">→</span>Building — code, an app, an automation</button>
-        <button class="opt" data-cat="think"><span class="opt-tag">→</span>Untangling — research, a hard or messy problem</button>
-        <button class="opt" data-cat="research"><span class="opt-tag">→</span>Live web research — need current facts, sources, citations</button>
-        <button class="opt" data-cat="quick"><span class="opt-tag">→</span>Quick and routine — sorting, tagging, a fast answer</button>
+        <button class="opt" data-cat="writing"><span class="opt-tag">→</span>Write something: an email, letter, post or story</button>
+        <button class="opt" data-cat="build"><span class="opt-tag">→</span>Make something: a web page, small app or spreadsheet</button>
+        <button class="opt" data-cat="think"><span class="opt-tag">→</span>Think something through: a plan, choice or hard problem</button>
+        <button class="opt" data-cat="research"><span class="opt-tag">→</span>Look something up, with links to check</button>
+        <button class="opt" data-cat="quick"><span class="opt-tag">→</span>Quick everyday help: a fast answer, a list, a summary</button>
       </div>
     </div>
 
     <!-- STEP 2 -->
     <div class="step" id="step2">
       <button class="back" id="backBtn">← back</button>
-      <div class="step-tag">02 — Depth</div>
+      <div class="step-tag">Question 2 of 2</div>
       <h2 class="q" id="step2Prompt"></h2>
       <div class="options" id="step2Options"></div>
     </div>
@@ -241,65 +268,90 @@
     <!-- RESULT -->
     <div class="step" id="stepResult">
       <button class="back" id="restartTop">← start over</button>
-      <div class="result-provider" id="resultProvider">Route to</div>
-      <div class="result-name" id="resultName"></div>
-      <div class="result-why" id="resultWhy"></div>
-      <div class="result-alt" id="resultAlt"></div>
+      <div class="result-provider">Start here</div>
+      <div class="result-name" id="easyName" tabindex="-1"></div>
+      <div class="result-why" id="easyWhy"></div>
+      <div class="free-line" id="easyFree"></div>
+      <a class="btn" id="easyOpen" target="_blank" rel="noopener"></a>
 
-      <div class="chart-label">Fit for this task — best to next-best</div>
-      <div id="fitArea"></div>
+      <div class="try-label">Your first message</div>
+      <p class="try-hint">Copy this, paste it into the chat box, and change the parts in [brackets].</p>
+      <div class="prompt-box" id="easyPrompt"></div>
+      <button class="btn quiet" id="easyCopy" type="button">Copy message</button>
+      <span id="copyStatus" role="status" class="try-hint" style="margin-left:10px;"></span>
 
-      <div class="chart-label" id="chartLabel">Context window (K tokens)</div>
-      <div id="chartArea"></div>
+      <ul class="notes">
+        <li><b>Second choice:</b> <span id="easyBackup"></span></li>
+        <li><b>Paying:</b> <span id="easyPaid"></span></li>
+        <li><b>Before you use the answer:</b> <span id="easyTip"></span></li>
+        <li><b>Keep private:</b> leave out passwords, account numbers and personal details about other people.</li>
+      </ul>
 
-      <table id="resultTable"></table>
+      <details class="more" id="moreDetails">
+        <summary>More details: models, rankings and prices</summary>
+        <div class="chart-label">Best model for this</div>
+        <div class="detail-text"><b id="resultName"></b></div>
+        <div class="detail-text" id="resultWhy"></div>
+        <div class="detail-text" id="resultAlt"></div>
 
-      <div class="fineprint">
-        <b>If your focus shifts mid-task</b> — the writing turns into a coding problem, or the quick lookup becomes a research deep-dive — come back and re-run this.
-        <br><br><button class="methodology-link" id="methLink">→ Methodology &amp; limits (fit bands, 🌍, ✓ FREE, ⚠ unconfirmed, pricing tiers)</button>
-      </div>
+        <div class="chart-label">Rankings for this task, best first</div>
+        <div id="fitArea"></div>
+
+        <div class="chart-label" id="chartLabel">How much it can read at once (thousands of tokens)</div>
+        <div id="chartArea"></div>
+
+        <table id="resultTable"></table>
+        <button class="methodology-link" id="methLink" type="button">What these words and symbols mean</button>
+      </details>
     </div>
   </div>
 
   <!-- FULL REFERENCE -->
   <div class="card">
-    <div class="ref-heading">Full lineup, for reference</div>
-    <div class="ref-sub">Snapshot: Dec 28, 2026 · Last reviewed: Dec 28, 2026. Price shown as tier ($ / $$ / $$$) with a link to each provider's live pricing — exact per-token rates change too often to mirror reliably here.</div>
-    <div id="referenceArea"></div>
+    <details class="more" style="margin-top:0; border-top:0; padding-top:0;">
+      <summary>See every model we compared</summary>
+      <div class="ref-sub">Last checked Dec 28, 2026. $ is cheapest and $$$ costs the most. Prices change often, so use the pricing links for today's numbers.</div>
+      <div id="referenceArea"></div>
+    </details>
   </div>
 
   <!-- ABOUT MODAL -->
   <div class="modal-backdrop" id="aboutModal">
     <div class="modal">
       <button class="modal-close" id="aboutClose">✕</button>
-      <h2>Which AI When</h2>
-      <p class="dim">Snapshot: December 28, 2026 · Last reviewed: December 28, 2026 · Reviewed monthly</p>
+      <h2>About Which AI When</h2>
+      <p class="dim">Last checked December 28, 2026</p>
 
       <h3>What it does</h3>
-      <p>Answer two quick questions — what the job is, and how high-stakes it is — and get routed to the right platform among the four this tool covers: Claude, ChatGPT, Gemini, and Perplexity.</p>
+      <p>You answer two short questions. It suggests one of four AI tools to try first: Claude, ChatGPT, Gemini or Perplexity. All four have a free plan, though you may need to sign up.</p>
+
+      <h3>The four tools</h3>
       <ul>
-        <li><b>Fit chart</b> — every contender among the four platforms covered, ranked best to next-best, so if the top pick is behind a subscription you don't have, the fallback is right there.</li>
-        <li><b>🌍</b> — the lightest model that still genuinely gets the job done. Read this as sufficiency, not environmental accounting: no provider publishes per-query energy or water figures, so this can't and doesn't claim to measure actual resource use — it just flags when you don't need the biggest model for the job.</li>
-        <li><b>✓ FREE</b> — usable on that provider's free tier, with usage limits. Free access changes often; verify before counting on it.</li>
-        <li><b>⚠ UNCONFIRMED</b> and <b>? FREE</b> — we couldn't pin this down at the last review, or sources disagreed. The full lineup lists what's missing for each platform. Check with the provider before relying on it.</li>
-        <li><b>Tables &amp; context chart</b> — the specs behind the pick: context size, relative price tier, what each model is best for.</li>
+        <li><b>ChatGPT</b> (from OpenAI): a general helper.</li>
+        <li><b>Claude</b> (from Anthropic): a general helper that we rank first for writing.</li>
+        <li><b>Gemini</b> (from Google): a general helper that fits well if you use Gmail and Google Docs.</li>
+        <li><b>Perplexity</b>: a search tool that answers with links to its sources.</li>
       </ul>
+      <p>There are others, including Grok, Meta AI, Mistral and DeepSeek. This guide doesn't cover them.</p>
 
-      <h3>Why these four?</h3>
-      <p>Each represents a distinct decision axis. Claude, ChatGPT, and Gemini are the three frontier general-purpose ecosystems — the ones most people are choosing between. Perplexity is different by design: search-grounded, citation-first, fundamentally a different kind of tool. That's the juxtaposition that matters for routing you to the right answer.</p>
+      <h3>Who made these picks</h3>
+      <p>This guide was built with Claude, which is also one of the tools it recommends. Where the top choices were tied, the starting pick goes to a different tool. The rankings are opinions based on published information. We did not test every tool side by side.</p>
 
-      <h3>Other options available</h3>
-      <p>Grok, Llama, Qwen, DeepSeek, Meta AI, and Mistral, among others. Open-weight models like Llama and Qwen can also be run locally, which for cost-sensitive or privacy-sensitive work can be the right answer — just outside this tool's scope for now.</p>
+      <h3>What the words and symbols mean</h3>
+      <dl class="words">
+        <dt>Model</dt><dd>The engine inside an AI tool. One tool can have several, and the stronger ones often need a paid plan.</dd>
+        <dt>Token</dt><dd>A small piece of text, often a bit shorter than a word. AI tools use tokens to measure length.</dd>
+        <dt>Context</dt><dd>How much text the AI can read at one time. 1M means about one million tokens. Free plans may allow less.</dd>
+        <dt>$ / $$ / $$$</dt><dd>Cheaper to more expensive. For models, this uses the price developers pay per million tokens of output: $ is under $10, $$ is $10 to $20, and $$$ is more. App-only features go by the plan they need.</dd>
+        <dt>🌍</dt><dd>The lightest choice that should still do the job. It is a judgment call, since companies don't publish energy use for each question.</dd>
+        <dt>✓ FREE</dt><dd>Included in a free plan, with limits.</dd>
+        <dt>? FREE and ⚠ UNCONFIRMED</dt><dd>We couldn't confirm this, or our sources disagreed. Check with the company.</dd>
+      </dl>
 
-      <h3>Methodology &amp; limits</h3>
-      <p>Claude models, prices, and context windows were read directly from Anthropic's documentation. Claude plan details and all ChatGPT, Gemini, and Perplexity details come from web-search summaries, mostly of those companies' own pages, not from opening the pages themselves. Anything unclear or disputed is marked <b>⚠ UNCONFIRMED</b> rather than guessed.</p>
-      <p>Fit is shown as a band (<b>Strong fit</b> / <b>Workable</b> / <b>Limited fit</b>), not a numeric score — it's an informed judgment call from published positioning and benchmark claims, not measured data, and a number would suggest more precision than that supports. Where providers actively dispute who's ahead, the tool says so instead of picking a side.</p>
-      <p>Prices are shown as relative tiers — for models, based on the developer price for output per million tokens: $ is under $10, $$ is $10 to $20, $$$ is more. App-only features are tiered by the plan they need. Each comes with a link to each provider's live pricing page, since exact per-token rates are the fastest-changing field here and the one most likely to go stale between reviews.</p>
-      <p><b>Refresh cycle:</b> reviewed monthly for new model releases; pricing and positioning checked at the same time but may lag reality between reviews. Treat any snapshot as a strong starting point, not a permanent record — for cost-sensitive or high-stakes decisions, check the provider's current docs.</p>
+      <h3>Where the facts came from</h3>
+      <p>Claude's models and prices were read on Anthropic's website. Claude's plan details, and everything about ChatGPT, Gemini and Perplexity, came from web search summaries, mostly of the companies' pages. This changes often, so check the company's site before you pay for anything.</p>
 
-      <h3>Tips</h3>
-      <p>If your focus shifts mid-task — writing becomes coding, a quick lookup becomes deep research — hit "start over" and re-run. The right platform for one stage is often wrong for the next.</p>
-      <p class="dim">Runs entirely in your browser. Nothing you enter is saved or sent anywhere.</p>
+      <p class="dim">This page runs in your browser. It doesn't save or send your answers. It does load its fonts from Google.</p>
     </div>
   </div>
 
@@ -313,18 +365,18 @@
   const UC_GEM_THINK = "Google's help page ties Deep Think to the Ultra plan; other reports say Pro has it too";
   const UC_ASTRA = "Rolling out in stages since Dec 11, 2026; access in regular chat on Plus may vary";
   const UC_DR = "Could not confirm which model or plan limits currently apply";
-  const UC_COUNCIL = "Max plan confirmed; Perplexity's own pages disagree on whether Pro also gets it in Computer";
+  const UC_COUNCIL = "Max plan confirmed; Perplexity's pages disagree on whether Pro also gets it in Computer";
 
   const CATALOG = {
     writing: {
-      stakesQ: "How high-stakes is this piece of writing?",
+      stakesQ: "How important is this piece?",
       stakes: [
-        {key:'draft', label:'Low stakes — just want it fast, I\'ll edit anyway'},
-        {key:'final', label:'It matters — needs to hold up, be sharp, be accurate'},
-        {key:'max', label:'As good as it can possibly get, cost isn\'t the concern'}
+        {key:'draft', label:'A rough draft is fine'},
+        {key:'final', label:'It\'s important and other people will read it'},
+        {key:'max', label:'It has to be the best it can be, even if I pay'}
       ],
       results: {
-        draft: { provider:'Claude', model:'Claude Sonnet 5.6', why:"You want words on the page fast, not a masterpiece yet. Sonnet 5.6 handles tone and structure for a real first draft without the overhead.", alt:'',
+        draft: { provider:'Claude', model:'Claude Sonnet 5.6', why:"Sonnet 5.6 handles tone and structure well enough for a fast first draft.", alt:'',
           fits:[
             {provider:'Claude', model:'Sonnet 5.6', score:95, free:true},
             {provider:'OpenAI', model:'GPT-6.2 Sol', score:88},
@@ -332,7 +384,7 @@
             {provider:'OpenAI', model:'GPT-6 Luna', score:75, free:true},
             {provider:'Claude', model:'Haiku 5.5', score:65, eco:true, free:true}
           ] },
-        final: { provider:'Claude', model:'Claude Opus 5.6', why:"Language that has to hold up — public, official, or persuasive — benefits from tighter reasoning about what a sentence actually implies.", alt:'Gemini Carbon and GPT-6.2 Sol are close alternatives, especially for writing that leans on dense facts or figures.',
+        final: { provider:'Claude', model:'Claude Opus 5.6', why:"Public, official or persuasive writing benefits from a stronger model that catches what a sentence implies.", alt:'Gemini Carbon and GPT-6.2 Sol are close alternatives, especially for writing that leans on dense facts or figures.',
           fits:[
             {provider:'Claude', model:'Opus 5.6', score:95},
             {provider:'Gemini', model:'Gemini Carbon', score:88},
@@ -340,7 +392,7 @@
             {provider:'Claude', model:'Sonnet 5.6', score:80, eco:true, free:true},
             {provider:'OpenAI', model:'GPT-6.3 Astra', score:78, uc:UC_ASTRA}
           ] },
-        max: { provider:'Claude', model:'Claude Fable 5.2', why:"For the piece you'd otherwise hand to your sharpest editor — where wording choices carry real weight and it's worth the premium.", alt:'GPT-6.3 Astra is the closest rival at this tier if you want a second opinion.',
+        max: { provider:'Claude', model:'Claude Fable 5.2', why:"Anthropic's top public model, for writing where every word counts.", alt:'GPT-6.3 Astra is the closest rival at this tier if you want a second opinion.',
           fits:[
             {provider:'Claude', model:'Fable 5.2', score:95},
             {provider:'OpenAI', model:'GPT-6.3 Astra', score:90, uc:UC_ASTRA},
@@ -351,22 +403,22 @@
       },
       table: [
         {provider:'Claude', model:'Sonnet 5.6', ctxLabel:'1M', ctxK:1000, price:'$2 / $10', note:'Everyday drafting'},
-        {provider:'Claude', model:'Opus 5.6', ctxLabel:'1M', ctxK:1000, price:'$4 / $20', note:'Polished, higher-stakes writing'},
-        {provider:'Claude', model:'Fable 5.2', ctxLabel:'1M', ctxK:1000, price:'$8 / $40', note:'Highest-stakes language work'},
+        {provider:'Claude', model:'Opus 5.6', ctxLabel:'1M', ctxK:1000, price:'$4 / $20', note:'Polished, important writing'},
+        {provider:'Claude', model:'Fable 5.2', ctxLabel:'1M', ctxK:1000, price:'$8 / $40', note:'The most demanding writing'},
         {provider:'OpenAI', model:'GPT-6.2 Sol', ctxLabel:'~1.05M', ctxK:1050, price:'$2 / $10', note:'Balanced everyday writing'},
-        {provider:'OpenAI', model:'GPT-6.3 Astra', ctxLabel:'~1.05M', ctxK:1050, price:'$8 / $40', note:'Frontier writing & reasoning', uc:UC_ASTRA},
+        {provider:'OpenAI', model:'GPT-6.3 Astra', ctxLabel:'~1.05M', ctxK:1050, price:'$8 / $40', note:'Top-level writing and reasoning', uc:UC_ASTRA},
         {provider:'Gemini', model:'Gemini Carbon', ctxLabel:'~1M', ctxK:1000, price:'$4 / $20', note:'Strong for fact-dense writing'}
       ]
     },
     build: {
-      stakesQ: "How high-stakes is this build?",
+      stakesQ: "What kind of project is it?",
       stakes: [
-        {key:'draft', label:'Low stakes — quick script, I\'ll iterate'},
-        {key:'final', label:'It matters — production code, needs to be right'},
-        {key:'max', label:'The hardest version of this — long, complex, expensive to get wrong'}
+        {key:'draft', label:'Something small, or just to try it'},
+        {key:'final', label:'Something other people will use'},
+        {key:'max', label:'Something big or complicated'}
       ],
       results: {
-        draft: { provider:'Gemini', model:'Gemini Helium', why:"Google's fast, lower-cost model with room for a large codebase — good for iterating quickly. It only launched Dec 18, 2026, so treat this as a close call rather than a settled one.", alt:'Claude Sonnet 5.6 is equally strong if you\'re already working inside Claude Code.',
+        draft: { provider:'Gemini', model:'Gemini Helium', why:"Google's fast, lower-cost model, good for quick changes. It launched Dec 18, 2026, so this is a close call.", alt:'Claude Sonnet 5.6 is equally strong if you\'re already working inside Claude Code.',
           fits:[
             {provider:'Gemini', model:'Gemini Helium', score:94, eco:true, free:'?'},
             {provider:'Claude', model:'Sonnet 5.6', score:92, free:true},
@@ -374,7 +426,7 @@
             {provider:'Gemini', model:'Gemini 3.5 Flash-Lite', score:68, free:'?'},
             {provider:'Claude', model:'Haiku 5.5', score:64, free:true}
           ] },
-        final: { provider:'Claude', model:'Claude Opus 5.6', why:"A strong pick for architecture decisions, multi-file logic, and sessions where you need to trust the output.", alt:'This one is close: GPT-6.3 Astra narrowly beat the previous Opus (5.5) on one public coding benchmark, and we found no published comparison with Opus 5.6 yet. GPT-6.2 Sol is a capable, cheaper alternative.',
+        final: { provider:'Claude', model:'Claude Opus 5.6', why:"A strong pick for planning a project and for code spread across many files.", alt:'This one is close: GPT-6.3 Astra narrowly beat the previous Opus (5.5) on one public coding benchmark, and we found no published comparison with Opus 5.6 yet. GPT-6.2 Sol is a capable, cheaper alternative.',
           fits:[
             {provider:'Claude', model:'Opus 5.6', score:93},
             {provider:'OpenAI', model:'GPT-6.3 Astra', score:92, uc:UC_ASTRA},
@@ -382,7 +434,7 @@
             {provider:'Gemini', model:'Gemini 4 Neon', score:87},
             {provider:'Claude', model:'Sonnet 5.6', score:85, eco:true, free:true}
           ] },
-        max: { provider:'Multiple', model:'Contested — try two head-to-head', why:"This is a genuine three-way fight right now, and the leader changes with the test. Third-party rankings put GPT-6.3 Astra slightly ahead of Claude Fable 5.2 on Terminal-Bench 4.1 (about 68% to 66%), and Gemini 4 Neon first on CursorBench 4.1.", alt:'Worth running your actual task on two of these before committing — we saw these scores on ranking sites, not the official leaderboards, and they shift monthly.',
+        max: { provider:'Multiple', model:'No clear winner', why:"Three companies are close here, and the leader changes with the test. Third-party rankings put GPT-6.3 Astra slightly ahead of Claude Fable 5.2 on Terminal-Bench 4.1 (about 68% to 66%), and Gemini 4 Neon first on CursorBench 4.1.", alt:'Try your task on two of these before you pay. We saw these scores on ranking sites and did not check the official leaderboards.',
           fits:[
             {provider:'OpenAI', model:'GPT-6.3 Astra', score:93, uc:UC_ASTRA},
             {provider:'Claude', model:'Fable 5.2', score:93},
@@ -402,14 +454,14 @@
       ]
     },
     think: {
-      stakesQ: "How high-stakes is this reasoning?",
+      stakesQ: "How big is this decision or problem?",
       stakes: [
-        {key:'draft', label:'Low stakes — first pass at shaping the problem'},
-        {key:'final', label:'It matters — the conclusion actually gets used'},
-        {key:'max', label:'The hardest version — I\'d want a second opinion if I could get one'}
+        {key:'draft', label:'I just want to get my thoughts in order'},
+        {key:'final', label:'I\'m going to act on the answer'},
+        {key:'max', label:'It\'s a big one and I want a second opinion'}
       ],
       results: {
-        draft: { provider:'Claude', model:'Claude Sonnet 5.6', why:"A solid first pass at untangling a messy problem — well within its range.", alt:'',
+        draft: { provider:'Claude', model:'Claude Sonnet 5.6', why:"Good for sorting out a messy problem.", alt:'',
           fits:[
             {provider:'Claude', model:'Sonnet 5.6', score:93, free:true},
             {provider:'OpenAI', model:'GPT-6.2 Sol', score:88},
@@ -417,7 +469,7 @@
             {provider:'Perplexity', model:'Pro Search', score:72, free:true},
             {provider:'OpenAI', model:'GPT-6 Luna', score:70, free:true}
           ] },
-        final: { provider:'Claude', model:'Claude Opus 5.6', why:"Built for careful multi-step reasoning where a wrong conclusion actually costs you.", alt:'Gemini Deep Think is a strong alternative for research-grade problems, if your plan includes it.',
+        final: { provider:'Claude', model:'Claude Opus 5.6', why:"Good at careful reasoning with many steps.", alt:'Gemini Deep Think is a strong alternative for research-grade problems, if your plan includes it.',
           fits:[
             {provider:'Claude', model:'Opus 5.6', score:94},
             {provider:'Gemini', model:'Gemini Deep Think', score:90, uc:UC_GEM_THINK},
@@ -425,7 +477,7 @@
             {provider:'Claude', model:'Sonnet 5.6', score:82, eco:true, free:true},
             {provider:'Perplexity', model:'Pro Search', score:70, free:true}
           ] },
-        max: { provider:'Multiple', model:'Frontier reasoning, cross-checked', why:"Claude Fable 5.2, Gemini's Deep Think mode, and GPT-6.3 Astra are all positioned as frontier reasoning options right now — we found no clean, settled lead.", alt:'For genuinely high-stakes calls, Perplexity\'s Model Council (Max plan) runs several models in parallel and shows you where they disagree — the closest thing to a second opinion.',
+        max: { provider:'Multiple', model:'No clear winner', why:"Claude Fable 5.2, Gemini's Deep Think mode, and GPT-6.3 Astra are the top choices for hard problems. We found no clear leader.", alt:'Perplexity\'s Model Council (Max plan) asks several models at once and shows where they disagree.',
           fits:[
             {provider:'Claude', model:'Fable 5.2', score:93},
             {provider:'Gemini', model:'Gemini Deep Think', score:92, uc:UC_GEM_THINK},
@@ -436,29 +488,29 @@
       },
       table: [
         {provider:'Claude', model:'Opus 5.6', ctxLabel:'1M', ctxK:1000, price:'$4 / $20', note:'Careful multi-step reasoning'},
-        {provider:'Claude', model:'Fable 5.2', ctxLabel:'1M', ctxK:1000, price:'$8 / $40', note:'Frontier reasoning ceiling'},
+        {provider:'Claude', model:'Fable 5.2', ctxLabel:'1M', ctxK:1000, price:'$8 / $40', note:'Hardest reasoning problems'},
         {provider:'Gemini', model:'Gemini Carbon', ctxLabel:'~1M', ctxK:1000, price:'$4 / $20', note:'Google\'s top reasoning model'},
         {provider:'Gemini', model:'Gemini Deep Think', ctxLabel:'—', ctxK:0, price:'Ultra plan', note:'Extra-deep mode for research-grade problems', uc:UC_GEM_THINK},
-        {provider:'OpenAI', model:'GPT-6.3 Astra', ctxLabel:'~1.05M', ctxK:1050, price:'$8 / $40', note:'Frontier reasoning contender', uc:UC_ASTRA},
+        {provider:'OpenAI', model:'GPT-6.3 Astra', ctxLabel:'~1.05M', ctxK:1050, price:'$8 / $40', note:'Hardest reasoning problems', uc:UC_ASTRA},
         {provider:'Perplexity', model:'Model Council', ctxLabel:'—', ctxK:0, price:'Included with Max ($200/mo)', note:'Runs several models in parallel, surfaces disagreement', uc:UC_COUNCIL}
       ]
     },
     research: {
-      stakesQ: "How deep does this research need to go?",
+      stakesQ: "How much do you need to know?",
       stakes: [
-        {key:'quick', label:'Quick fact-check — one clean, cited answer'},
-        {key:'broad', label:'Broader coverage — several sources, more context'},
-        {key:'exhaustive', label:'Exhaustive — a full report worth waiting for'}
+        {key:'quick', label:'One quick answer'},
+        {key:'broad', label:'A few sources and some background'},
+        {key:'exhaustive', label:'A full report, even if it takes a while'}
       ],
       results: {
-        quick: { provider:'Perplexity', model:'Perplexity Search', why:"Fast and cited — built for exactly this. Perplexity is an answer engine, not a chatbot: answers come with citations so you can check the sources yourself.", alt:'Perplexity is merging Search into a new layout, so you may see this labeled "Instant" instead.',
+        quick: { provider:'Perplexity', model:'Perplexity Search', why:"Fast, and its answers link to their sources so you can check them.", alt:'Perplexity is merging Search into a new layout, so you may see this labeled "Instant" instead.',
           fits:[
             {provider:'Perplexity', model:'Search', score:95, eco:true, free:true},
             {provider:'Gemini', model:'Gemini Helium (web)', score:82, free:'?'},
             {provider:'OpenAI', model:'GPT-6 Luna (web)', score:80, free:'?'},
             {provider:'Claude', model:'Sonnet 5.6 (web search)', score:78, free:true}
           ] },
-        broad: { provider:'Perplexity', model:'Perplexity Pro Search', why:"Goes further than a one-line answer, pulling in more sources and context. Free accounts get a limited number; the Pro plan gets more.", alt:'',
+        broad: { provider:'Perplexity', model:'Perplexity Pro Search', why:"Pulls in more sources and background than a basic search. Free accounts get a limited number; the Pro plan gets more.", alt:'',
           fits:[
             {provider:'Perplexity', model:'Pro Search', score:94, eco:true, free:true},
             {provider:'Perplexity', model:'Deep Research', score:86, uc:UC_DR},
@@ -466,7 +518,7 @@
             {provider:'Gemini', model:'Gemini Carbon (web)', score:82},
             {provider:'OpenAI', model:'GPT-6.2 Sol (web)', score:78}
           ] },
-        exhaustive: { provider:'Perplexity', model:'Perplexity Deep Research', why:"Works through many sources and writes them up as a full report — expect it to take real time to run.", alt:'For something high-stakes, Model Council (Perplexity Max) cross-checks several models on the same question at once.',
+        exhaustive: { provider:'Perplexity', model:'Perplexity Deep Research', why:"Reads many sources and writes a full report, which takes longer.", alt:'Model Council (Perplexity Max) asks several models the same question at once.',
           fits:[
             {provider:'Perplexity', model:'Deep Research', score:94, uc:UC_DR},
             {provider:'OpenAI', model:'ChatGPT deep research', score:87, uc:UC_DR},
@@ -485,8 +537,8 @@
   };
 
   const QUICK_RESULT = {
-    provider:'Multiple', model:'Whichever platform you\'re already in',
-    why:"Claude Haiku 5.5, GPT-6 Luna, Gemini 3.5 Flash-Lite, and Perplexity Search all suit fast, routine work. Don't overthink the cheap stuff — pick whichever app is already open.",
+    provider:'Multiple', model:'Any of the four',
+    why:"Claude Haiku 5.5, GPT-6 Luna, Gemini 3.5 Flash-Lite, and Perplexity Search all suit fast, everyday jobs.",
     alt:'',
     fits:[
       {provider:'OpenAI', model:'GPT-6 Luna', score:90, eco:true, free:true},
@@ -501,6 +553,67 @@
       {provider:'Perplexity', model:'Search', ctxLabel:'—', ctxK:0, price:'Free plan', note:'If it needs to be grounded in the live web'}
     ]
   };
+
+  // Plain-language answer shown first. Keys are "<category>.<answer>".
+  const TIP_FACTS = "read it through and check any facts, dates and quotes. AI tools can be wrong and still sound sure.";
+  const TIP_CODE = "test it with made-up information first. If other people will rely on it, ask someone who codes to check it.";
+  const TIP_BIG = "check it with someone qualified if it involves health, legal or money decisions.";
+  const TIP_LINKS = "click the links and make sure they say what the answer claims.";
+  const EASY = {
+    'writing.draft': { app:'Claude', why:"Claude is our top pick for everyday writing.",
+      free:"The free plan is enough for this.",
+      prompt:"Write a first draft of [a thank-you email to my neighbor]. Keep it friendly and under 150 words. If you need to know more, ask me first.",
+      backup:"ChatGPT, which also has a free plan.", paid:"you can skip it for this.", tip:TIP_FACTS },
+    'writing.final': { app:'Claude', why:"Claude is our top pick for writing that other people will read closely.",
+      free:"Start on the free plan and see how far it gets you.",
+      prompt:"Here is my draft of [a letter to my landlord]. Tell me what is unclear, too harsh or easy to misread, and suggest fixes. Keep it sounding like me. My draft: [paste it here]",
+      backup:"Gemini, which also has a free plan.", paid:"Claude's Pro plan (about $20 a month) adds Opus, a stronger model.", tip:TIP_FACTS },
+    'writing.max': { app:'Claude', why:"Claude is our top pick for writing that has to be excellent.",
+      free:"Start on the free plan. Pay only if the results fall short.",
+      prompt:"Act as a demanding editor. Here is [my speech for a retirement party]. First list its three biggest weaknesses. Then ask me what you need to know to fix them. My text: [paste it here]",
+      backup:"ChatGPT, for a second opinion.", paid:"Claude's strongest model, Fable, needs a pricier plan or extra credits. Opus comes with the Pro plan (about $20 a month) and is a good step before that.", tip:TIP_FACTS },
+    'build.draft': { app:'Gemini', why:"Gemini is quick, so you can try an idea, change it and try again.",
+      free:"There is a free plan. We couldn't confirm which model free accounts get.",
+      prompt:"I'm a beginner. Make me [a web page with a packing checklist I can tick off]. Put everything in one file, and tell me step by step how to save it and open it.",
+      backup:"Claude, which also has a free plan. The two are close.", paid:"you can skip it for this.", tip:TIP_CODE },
+    'build.final': { app:'Claude', why:"Claude is good at planning a project and explaining the code it writes.",
+      free:"Use the free plan to make a plan and a first version.",
+      prompt:"I'm a beginner and I want to make [a sign-up page for my book club] that other people will use. Before you write any code, give me a simple plan, list what could go wrong, and ask me what you need to know.",
+      backup:"ChatGPT. This one is close.", paid:"Claude's Pro plan (about $20 a month) adds Opus, a stronger model that suits bigger projects.", tip:TIP_CODE },
+    'build.max': { app:'ChatGPT', why:"The top tools are nearly tied for big projects. ChatGPT is a good place to plan yours before you spend anything.",
+      free:"Use the free plan to work out the plan.",
+      prompt:"I'm a beginner with a big idea: [describe it]. Break it into small stages. Tell me which stage to build first, what it might cost, and which parts I should get an expert to help with.",
+      backup:"Claude. Give both the same small task and see which does better.", paid:"a big project will probably need a paid plan. Compare two free plans first.", tip:TIP_CODE },
+    'think.draft': { app:'Claude', why:"Claude is good at sorting messy thoughts into something clear.",
+      free:"The free plan is enough for this.",
+      prompt:"Help me think through [whether to move closer to family]. Ask me one question at a time, up to five. Then sum up what I seem to care about most.",
+      backup:"ChatGPT, which also has a free plan.", paid:"you can skip it for this.", tip:TIP_BIG },
+    'think.final': { app:'Claude', why:"Claude is our top pick for careful, step-by-step thinking.",
+      free:"Start on the free plan.",
+      prompt:"I need to decide [whether to repair or replace my car]. Here is what I know: [details]. Give me the best case for each choice, tell me what I may have missed, and say what would change your answer.",
+      backup:"Gemini, which also has a free plan.", paid:"Claude's Pro plan (about $20 a month) adds Opus, a stronger model for hard problems.", tip:TIP_BIG },
+    'think.max': { app:'ChatGPT', why:"No tool is clearly ahead on the hardest questions, so ask two and compare. Start with ChatGPT.",
+      free:"You can do this on free plans.",
+      prompt:"Here is a hard decision: [describe it]. Give me your answer and your reasons. Then make the strongest case against your answer, and tell me how sure you are.",
+      backup:"Claude. Paste in the same message and look for where the two disagree.", paid:"paid plans add stronger models. Try the free ones first.", tip:TIP_BIG },
+    'research.quick': { app:'Perplexity', why:"Perplexity searches the web and links to its sources, so you can check the answer.",
+      free:"The free plan is enough for this.",
+      prompt:"What is [the deadline to register to vote in my state]? Give me a short answer with a link to the official source.",
+      backup:"Gemini, which also has a free plan.", paid:"you can skip it for this.", tip:TIP_LINKS },
+    'research.broad': { app:'Perplexity', why:"Perplexity can pull from several sources and link to each one.",
+      free:"The free plan includes a limited number of deeper searches.",
+      prompt:"Explain [the pros and cons of heat pumps in cold climates]. Use at least four trustworthy sources, link to each one, and tell me where they disagree.",
+      backup:"Claude, which can also search the web on its free plan.", paid:"Perplexity's Pro plan allows more of the deeper searches.", tip:TIP_LINKS },
+    'research.exhaustive': { app:'Perplexity', why:"Perplexity has a Deep Research option that reads many sources and writes a report.",
+      free:"You can start free, but Deep Research may need a paid plan. We couldn't confirm the current limits.",
+      prompt:"Write a report on [how my town could pay for a new library]. Cover the background, the main choices, the costs and the arguments on each side. Link to every source, and list what you couldn't find.",
+      backup:"ChatGPT, which has a similar research tool.", paid:"try one report first, if your free plan allows it.", tip:TIP_LINKS },
+    'quick': { app:'ChatGPT', why:"All four tools do this well. ChatGPT is an easy one to begin with. If you already use another, stay with it.",
+      free:"The free plan is enough for this.",
+      prompt:"Give me [five easy dinners I can make with chicken and rice]. Keep each one to two lines.",
+      backup:"whichever of the other three you already have.", paid:"you can skip it for this.", tip:TIP_FACTS }
+  };
+  const APP_PROVIDER = { Claude:'Claude', ChatGPT:'OpenAI', Gemini:'Gemini', Perplexity:'Perplexity' };
 
   let category = null;
   const step1 = document.getElementById('step1');
@@ -547,7 +660,7 @@
     sorted.forEach((f,i)=>{
       const isTop = i===0 || f.score===sorted[0].score;
       const band = bandFor(f.score);
-      const eco = f.eco ? ' <span title="Lightest model that still gets this job done — a sufficiency call, not a measured resource comparison">🌍</span>' : '';
+      const eco = f.eco ? ' <span title="Lightest choice that should still do this job">🌍</span>' : '';
       const free = f.free === '?' ? ' <span class="uc-tag" title="Could not confirm whether this is on the free plan">? FREE</span>' : f.free ? ' <span style="color:var(--openai); font-size:9px; letter-spacing:0.04em;" title="Usable on this provider\'s free tier (with usage limits)">✓ FREE</span>' : '';
       html += `<div class="bar-row">
         <div class="bar-name">${f.provider} — ${f.model}${eco}${free}${ucTag(f.uc)}</div>
@@ -632,8 +745,32 @@
     t.innerHTML = html;
   }
 
-  function showResult(res, tableRows){
-    document.getElementById('resultProvider').textContent = res.provider === 'Multiple' ? 'No single winner' : ('Route to ' + res.provider);
+  function showEasy(e){
+    const set = (id, text)=>{ document.getElementById(id).textContent = text; };
+    set('easyName', e.app); set('easyWhy', e.why); set('easyFree', e.free);
+    set('easyPrompt', e.prompt); set('easyBackup', e.backup); set('easyPaid', e.paid); set('easyTip', e.tip);
+    set('copyStatus', '');
+    const open = document.getElementById('easyOpen');
+    open.textContent = 'Open ' + e.app + ' ↗';
+    open.href = PROVIDER_LINKS[APP_PROVIDER[e.app]].product;
+    document.getElementById('moreDetails').open = false;
+    lightStrip(APP_PROVIDER[e.app]);
+  }
+
+  document.getElementById('easyCopy').addEventListener('click', async ()=>{
+    const box = document.getElementById('easyPrompt');
+    let ok = false;
+    try{ await navigator.clipboard.writeText(box.textContent); ok = true; }
+    catch(err){
+      const range = document.createRange(); range.selectNodeContents(box);
+      const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      try{ ok = document.execCommand('copy'); }catch(e2){ ok = false; }
+    }
+    document.getElementById('copyStatus').textContent = ok ? 'Copied' : 'Select the text and copy it';
+  });
+
+  function showResult(res, tableRows, easy){
+    showEasy(easy);
     document.getElementById('resultName').textContent = res.model;
     document.getElementById('resultWhy').textContent = res.why;
     document.getElementById('resultAlt').textContent = res.alt || '';
@@ -641,17 +778,18 @@
     document.getElementById('chartLabel').style.display = tableRows.some(r=>r.ctxK>0) ? 'block' : 'none';
     renderChart(tableRows);
     renderTable(tableRows);
-    lightStrip(res.provider);
     step1.classList.remove('active');
     step2.classList.remove('active');
     stepResult.classList.add('active');
+    document.getElementById('easyName').focus({preventScroll:true});
+    window.scrollTo(0, 0);
   }
 
   document.querySelectorAll('#step1 .opt').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       category = btn.dataset.cat;
       if(category === 'quick'){
-        showResult(QUICK_RESULT, QUICK_RESULT.table);
+        showResult(QUICK_RESULT, QUICK_RESULT.table, EASY.quick);
         return;
       }
       const cat = CATALOG[category];
@@ -664,7 +802,7 @@
         b.innerHTML = `<span class="opt-tag">→</span>${s.label}`;
         b.addEventListener('click', ()=>{
           const res = cat.results[s.key];
-          showResult(res, cat.table);
+          showResult(res, cat.table, EASY[category + '.' + s.key]);
         });
         optsWrap.appendChild(b);
       });
@@ -691,7 +829,7 @@
   const REFERENCE = {
     Claude: {
       color:'var(--claude)',
-      note:'Disclosure: this tool was built with Claude. The routing logic treats all four platforms by the same standard, but you deserve to know that when weighing its calls. The Free plan includes Sonnet and Haiku; Opus and Research need a paid plan. Fable costs extra credits on Pro and is included, with a cap, on Max and Ultra.',
+      note:'Disclosure: this tool was built with Claude. Keep that in mind when you read its rankings. The Free plan includes Sonnet and Haiku; Opus and Research need a paid plan. Fable costs extra credits on Pro and is included, with a cap, on Max and Ultra.',
       gaps:['Which Haiku version the Free plan runs. Anthropic\'s pricing page just says "Haiku".'],
       rows:[
         {model:'Claude Fable 5.2', ctx:'1M', price:'$8 / $40', note:'Top public tier — demanding reasoning, long-horizon agentic work'},
@@ -737,7 +875,7 @@
       color:'var(--perplexity)',
       note:'Different by design: answers come with citations to their sources. This list now uses the names you see in the app. The older Sonar Pro, Sonar Reasoning Pro and Sonar Deep Research were developer names, and Perplexity ended support for that service on Sep 27, 2026.',
       gaps:[
-        'Current Deep Research limits. Perplexity\'s own help pages disagree.',
+        'Current Deep Research limits. Perplexity\'s help pages disagree.',
         'Whether Pro subscribers get Model Council. Max is confirmed.',
         'Whether you\'ll see "Search" or the newer "Instant" label; the change is rolling out gradually.'
       ],
