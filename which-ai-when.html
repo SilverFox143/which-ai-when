@@ -21,6 +21,7 @@
     --openai:#74AA9C;
     --gemini:#6B8CCE;
     --perplexity:#B084E8;
+    --grok:#C4C7D0;
   }
 
   *{box-sizing:border-box;}
@@ -241,9 +242,10 @@
       <div class="seg" data-p="openai" style="background:var(--line)"></div>
       <div class="seg" data-p="gemini" style="background:var(--line)"></div>
       <div class="seg" data-p="perplexity" style="background:var(--line)"></div>
+      <div class="seg" data-p="grok" style="background:var(--line)"></div>
     </div>
     <div class="seg-label">
-      <span>Claude</span><span>ChatGPT</span><span>Gemini</span><span>Perplexity</span>
+      <span>Claude</span><span>ChatGPT</span><span>Gemini</span><span>Perplexity</span><span>Grok</span>
     </div>
 
     <!-- STEP 1 -->
@@ -325,16 +327,17 @@
       <p class="dim">Last checked December 28, 2026</p>
 
       <h3>What it does</h3>
-      <p>You answer two short questions. It suggests one of four AI tools to try first: Claude, ChatGPT, Gemini or Perplexity. All four have a free plan, though you may need to sign up.</p>
+      <p>You answer two short questions. It suggests one of five AI tools to try first: Claude, ChatGPT, Gemini, Perplexity or Grok. All five have a free plan, though you may need to sign up.</p>
 
-      <h3>The four tools</h3>
+      <h3>The five tools</h3>
       <ul>
         <li><b>ChatGPT</b> (from OpenAI): a general helper.</li>
         <li><b>Claude</b> (from Anthropic): a general helper that we rank first for writing.</li>
         <li><b>Gemini</b> (from Google): a general helper that fits well if you use Gmail and Google Docs.</li>
         <li><b>Perplexity</b>: a search tool that answers with links to its sources.</li>
+        <li><b>Grok</b> (from the company behind X): a general helper that can search public posts on X. Regulators in Europe and elsewhere have investigated it over fake sexualized images of people.</li>
       </ul>
-      <p>There are others, including Grok, Meta AI, Mistral and DeepSeek. This guide doesn't cover them.</p>
+      <p>There are others, including Meta AI, Mistral and DeepSeek. This guide doesn't cover them.</p>
 
       <h3>Who made these picks</h3>
       <p>This guide was built with Claude, which is also one of the tools it recommends. Where the top choices were tied, the starting pick goes to a different tool. The rankings are opinions based on published information. We did not test every tool side by side.</p>
@@ -351,7 +354,7 @@
       </dl>
 
       <h3>Where the facts came from</h3>
-      <p>Claude's models and prices were read on Anthropic's website. Claude's plan details, and everything about ChatGPT, Gemini and Perplexity, came from web search summaries, mostly of the companies' pages. This changes often, so check the company's site before you pay for anything.</p>
+      <p>Claude's models and prices were read on Anthropic's website. Claude's plan details, and everything about ChatGPT, Gemini, Perplexity and Grok, came from web search summaries, mostly of the companies' pages. This changes often, so check the company's site before you pay for anything.</p>
 
       <p class="dim">This page runs in your browser. It doesn't save or send your answers. It does load its fonts from Google.</p>
     </div>
@@ -360,7 +363,7 @@
 </div>
 
 <script>
-  const PCOLOR = { Claude:'var(--claude)', OpenAI:'var(--openai)', Gemini:'var(--gemini)', Perplexity:'var(--perplexity)' };
+  const PCOLOR = { Claude:'var(--claude)', OpenAI:'var(--openai)', Gemini:'var(--gemini)', Perplexity:'var(--perplexity)', Grok:'var(--grok)' };
 
   // free: true = confirmed on the provider's free plan; '?' = could not confirm
   // uc: reason this entry is tagged UNCONFIRMED
@@ -368,6 +371,8 @@
   const UC_ASTRA = "Rolling out in stages since Dec 11, 2026; access in regular chat on Plus may vary";
   const UC_DR = "Could not confirm which model or plan limits currently apply";
   const UC_COUNCIL = "Max plan confirmed; Perplexity's pages disagree on whether Pro also gets it in Computer";
+
+  const UC_GROK = "Grok's help pages disagree on whether free accounts get this model";
 
   const CATALOG = {
     writing: {
@@ -426,7 +431,8 @@
             {provider:'Claude', model:'Sonnet 5.6', score:92, free:true},
             {provider:'OpenAI', model:'GPT-6 Luna', score:82, free:true},
             {provider:'Gemini', model:'Gemini 3.5 Flash-Lite', score:68, free:'?'},
-            {provider:'Claude', model:'Haiku 5.5', score:64, free:true}
+            {provider:'Claude', model:'Haiku 5.5', score:64, free:true},
+            {provider:'Grok', model:'Grok 4.7', score:62, free:'?'}
           ] },
         final: { provider:'Claude', model:'Claude Opus 5.6', why:"A strong pick for planning a project and for code spread across many files.", alt:'This one is close: GPT-6.3 Astra narrowly beat the previous Opus (5.5) on one public coding benchmark, and we found no published comparison with Opus 5.6 yet. GPT-6.2 Sol is a capable, cheaper alternative.',
           fits:[
@@ -469,7 +475,8 @@
             {provider:'OpenAI', model:'GPT-6.2 Sol', score:88},
             {provider:'Gemini', model:'Gemini Helium', score:86, eco:true, free:'?'},
             {provider:'Perplexity', model:'Pro Search', score:72, free:true},
-            {provider:'OpenAI', model:'GPT-6 Luna', score:70, free:true}
+            {provider:'OpenAI', model:'GPT-6 Luna', score:70, free:true},
+            {provider:'Grok', model:'Grok 4.7', score:62, free:'?'}
           ] },
         final: { provider:'Claude', model:'Claude Opus 5.6', why:"Good at careful reasoning with many steps.", alt:'Gemini Deep Think is a strong alternative for research-grade problems, if your plan includes it.',
           fits:[
@@ -502,7 +509,8 @@
       stakes: [
         {key:'quick', label:'One quick answer'},
         {key:'broad', label:'A few sources and some background'},
-        {key:'exhaustive', label:'A full report, even if it takes a while'}
+        {key:'exhaustive', label:'A full report, even if it takes a while'},
+        {key:'buzz', label:'What people are saying online right now'}
       ],
       results: {
         quick: { provider:'Perplexity', model:'Perplexity Search', why:"Fast, and its answers link to their sources so you can check them.", alt:'Perplexity is merging Search into a new layout, so you may see this labeled "Instant" instead.',
@@ -510,7 +518,8 @@
             {provider:'Perplexity', model:'Search', score:95, eco:true, free:true},
             {provider:'Gemini', model:'Gemini Helium (web)', score:82, free:'?'},
             {provider:'OpenAI', model:'GPT-6 Luna (web)', score:80, free:'?'},
-            {provider:'Claude', model:'Sonnet 5.6 (web search)', score:78, free:true}
+            {provider:'Claude', model:'Sonnet 5.6 (web search)', score:78, free:true},
+            {provider:'Grok', model:'Grok 4.7 (web)', score:75, free:'?'}
           ] },
         broad: { provider:'Perplexity', model:'Perplexity Pro Search', why:"Pulls in more sources and background than a basic search. Free accounts get a limited number; the Pro plan gets more.", alt:'',
           fits:[
@@ -527,32 +536,43 @@
             {provider:'Gemini', model:'Gemini Deep Research', score:86, uc:UC_DR},
             {provider:'Claude', model:'Claude Research (Opus 5.6)', score:85},
             {provider:'Perplexity', model:'Model Council', score:83, uc:UC_COUNCIL}
+          ] },
+        buzz: { provider:'Grok', model:'Grok 4.7', why:"Grok can search public posts on X as well as the web. X is only one slice of public opinion, and posts are often wrong.", alt:'For checked facts on the same topic, use Perplexity.',
+          fits:[
+            {provider:'Grok', model:'Grok 4.7 (X and web)', score:92, free:'?'},
+            {provider:'Perplexity', model:'Search', score:80, free:true},
+            {provider:'Gemini', model:'Gemini Helium (web)', score:76, free:'?'},
+            {provider:'OpenAI', model:'GPT-6 Luna (web)', score:75, free:'?'},
+            {provider:'Claude', model:'Sonnet 5.6 (web search)', score:74, free:true}
           ] }
       },
       table: [
         {provider:'Perplexity', model:'Search', ctxLabel:'—', ctxK:0, price:'Free plan', note:'Fast, cited answers'},
         {provider:'Perplexity', model:'Pro Search', ctxLabel:'—', ctxK:0, price:'Limited on Free, more on Pro', note:'More sources, more context'},
         {provider:'Perplexity', model:'Deep Research', ctxLabel:'—', ctxK:0, price:'Pro and Max plans', note:'Long multi-source reports', uc:UC_DR},
-        {provider:'Perplexity', model:'Model Council', ctxLabel:'—', ctxK:0, price:'Included with Max ($200/mo)', note:'Several models cross-checked', uc:UC_COUNCIL}
+        {provider:'Perplexity', model:'Model Council', ctxLabel:'—', ctxK:0, price:'Included with Max ($200/mo)', note:'Several models cross-checked', uc:UC_COUNCIL},
+        {provider:'Grok', model:'Grok 4.7', ctxLabel:'500K', ctxK:500, price:'$2 / $6', note:'Searches public X posts and the web', uc:UC_GROK}
       ]
     }
   };
 
   const QUICK_RESULT = {
-    provider:'Multiple', model:'Any of the four',
-    why:"Claude Haiku 5.5, GPT-6 Luna, Gemini 3.5 Flash-Lite, and Perplexity Search all suit fast, everyday jobs.",
+    provider:'Multiple', model:'Any of the five',
+    why:"Claude Haiku 5.5, GPT-6 Luna, Gemini 3.5 Flash-Lite, Perplexity Search and Grok 4.7 all suit fast, everyday jobs.",
     alt:'',
     fits:[
       {provider:'OpenAI', model:'GPT-6 Luna', score:90, eco:true, free:true},
       {provider:'Claude', model:'Haiku 5.5', score:90, eco:true, free:true},
       {provider:'Gemini', model:'Gemini 3.5 Flash-Lite', score:88, free:'?'},
-      {provider:'Perplexity', model:'Search', score:85, free:true}
+      {provider:'Perplexity', model:'Search', score:85, free:true},
+      {provider:'Grok', model:'Grok 4.7', score:78, free:'?'}
     ],
     table: [
       {provider:'Claude', model:'Haiku 5.5', ctxLabel:'1M', ctxK:1000, price:'from $0.10 / $0.50', note:'Fast, very cheap, high volume'},
       {provider:'OpenAI', model:'GPT-6 Luna', ctxLabel:'~1.05M', ctxK:1050, price:'$0.10 / $0.50', note:'Free-plan default in ChatGPT'},
       {provider:'Gemini', model:'Gemini 3.5 Flash-Lite', ctxLabel:'~1M', ctxK:1000, price:'$0.30 / $2.50', note:'Low latency, high volume', uc:'Could not confirm its exact context window'},
-      {provider:'Perplexity', model:'Search', ctxLabel:'—', ctxK:0, price:'Free plan', note:'If it needs to be grounded in the live web'}
+      {provider:'Perplexity', model:'Search', ctxLabel:'—', ctxK:0, price:'Free plan', note:'Answers with links to web sources'},
+      {provider:'Grok', model:'Grok 4.7', ctxLabel:'500K', ctxK:500, price:'$2 / $6', note:'Handy if you already use X', uc:UC_GROK}
     ]
   };
 
@@ -610,12 +630,16 @@
       free:"You can start free, but Deep Research may need a paid plan. We couldn't confirm the current limits.",
       prompt:"Write a report on [how my town could pay for a new library]. Cover the background, the main choices, the costs and the arguments on each side. Link to every source, and list what you couldn't find.",
       backup:"ChatGPT, which has a similar research tool.", paid:"try one report first, if your free plan allows it.", tip:TIP_LINKS },
-    'quick': { app:'ChatGPT', why:"All four tools do this well. ChatGPT is an easy one to begin with. If you already use another, stay with it.",
+    'research.buzz': { app:'Grok', why:"Grok can search public posts on X, so it is useful for seeing what people are talking about today.",
+      free:"There is a free plan with limited use. We couldn't confirm how much X searching it includes.",
+      prompt:"What are people on X saying today about [the new downtown parking rules]? Sum up the main views on each side, link to example posts, and mark anything you can't confirm.",
+      backup:"Perplexity, if you want news articles and official sources.", paid:"you can skip it for this. Plans start at $8 a month.", tip:"posts can be false, joking or from fake accounts. Check a news site or official source before you repeat anything." },
+    'quick': { app:'ChatGPT', why:"All five tools do this well. ChatGPT is an easy one to begin with. If you already use another, stay with it.",
       free:"The free plan is enough for this.",
       prompt:"Give me [five easy dinners I can make with chicken and rice]. Keep each one to two lines.",
-      backup:"whichever of the other three you already have.", paid:"you can skip it for this.", tip:TIP_FACTS }
+      backup:"whichever of the others you already have.", paid:"you can skip it for this.", tip:TIP_FACTS }
   };
-  const APP_PROVIDER = { Claude:'Claude', ChatGPT:'OpenAI', Gemini:'Gemini', Perplexity:'Perplexity' };
+  const APP_PROVIDER = { Claude:'Claude', ChatGPT:'OpenAI', Gemini:'Gemini', Perplexity:'Perplexity', Grok:'Grok' };
 
   let category = null;
   const step1 = document.getElementById('step1');
@@ -625,7 +649,7 @@
   const segs = strip.querySelectorAll('.seg');
 
   function providerVar(name){
-    return { Claude:'var(--claude)', OpenAI:'var(--openai)', Gemini:'var(--gemini)', Perplexity:'var(--perplexity)' }[name] || 'var(--muted)';
+    return { Claude:'var(--claude)', OpenAI:'var(--openai)', Gemini:'var(--gemini)', Perplexity:'var(--perplexity)', Grok:'var(--grok)' }[name] || 'var(--muted)';
   }
 
   function lightStrip(providerName){
@@ -635,7 +659,8 @@
         (providerName === 'Claude' && p==='claude') ||
         (providerName === 'OpenAI' && p==='openai') ||
         (providerName === 'Gemini' && p==='gemini') ||
-        (providerName === 'Perplexity' && p==='perplexity')
+        (providerName === 'Perplexity' && p==='perplexity') ||
+        (providerName === 'Grok' && p==='grok')
       );
       seg.style.background = match ? 'var(--amber)' : 'var(--line)';
     });
@@ -693,7 +718,8 @@
     Claude: { product:'https://claude.ai/', pricing:'https://www.anthropic.com/pricing' },
     OpenAI: { product:'https://chatgpt.com/', pricing:'https://openai.com/chatgpt/pricing/' },
     Gemini: { product:'https://gemini.google.com/', pricing:'https://one.google.com/about/plans' },
-    Perplexity: { product:'https://www.perplexity.ai/', pricing:'https://www.perplexity.ai/pro' }
+    Perplexity: { product:'https://www.perplexity.ai/', pricing:'https://www.perplexity.ai/pro' },
+    Grok: { product:'https://grok.com/', pricing:'https://grok.com/pricing' }
   };
 
   // Tier rule (API output price per 1M tokens): $ under $10, $$ $10–20, $$$ above $20.
@@ -718,7 +744,8 @@
     'Deep Research':'$$',
     'Model Council':'$$$',
     'Sonar (API)':'$',
-    'Hydra 1 Flash (API)':'$'
+    'Hydra 1 Flash (API)':'$',
+    'Grok 4.7':'$'
   };
 
   function priceTier(modelName){
@@ -888,6 +915,18 @@
         {model:'Model Council', ctx:'—', price:'Included with Max ($200/mo)', note:'Runs several models in parallel and compares them', uc:UC_COUNCIL},
         {model:'Sonar (API)', ctx:'—', price:'$0.25 / $2.50', note:'For developers'},
         {model:'Hydra 1 Flash (API)', ctx:'~1M', price:'$0.15 / $0.50', note:'For developers; added Dec 16, 2026'}
+      ]
+    },
+    Grok: {
+      color:'var(--grok)',
+      note:'Made by the company behind X (formerly Twitter), and able to search public posts there. Paid plans run from $8 to $200 a month. On one widely used ranking of general ability, Grok 4.7 scored well below the top models from the other companies here. Regulators in Europe and elsewhere opened investigations in 2026 after Grok was used to make fake sexualized images of people, so take extra care if children will use it.',
+      gaps:[
+        'Which model free accounts get. Grok\'s help pages disagree.',
+        'How much X searching the free plan includes.',
+        'When the next model, Grok 4.8, will arrive. Early scores have been posted, but we found no confirmed release.'
+      ],
+      rows:[
+        {model:'Grok 4.7', ctx:'500K', price:'$2 / $6', note:'Current main model', uc:UC_GROK}
       ]
     }
   };
