@@ -189,6 +189,9 @@
     margin-bottom:8px; display:flex; align-items:center;
   }
   .provider-note{ font-size:11.5px; color:var(--muted); line-height:1.6; margin:2px 0 8px 0; max-width:60ch; }
+  @media (max-width:520px){ .card{ padding:18px; } table{ display:block; overflow-x:auto; } }
+  .uc-tag{ color:var(--amber); font-size:9px; letter-spacing:0.04em; white-space:nowrap; }
+  .gaps{ margin:4px 0 0 0; padding-left:18px; }
   .asterisk-note{ font-size:11px; color:var(--muted); margin-top:10px; line-height:1.6; }
 </style>
 </head>
@@ -200,7 +203,7 @@
     <div class="eyebrow">Route → Result</div>
     <h1 class="title">Which AI platform, right now?</h1>
     <div class="subtitle">Tell us the job and how much is riding on it — two quick taps gets you to Claude, ChatGPT, Gemini, or Perplexity, whichever fits best for what you're doing.</div>
-    <div class="snapshot-line">Snapshot: <b>Jul 18, 2026</b> · Last reviewed: <b>Jul 18, 2026</b></div>
+    <div class="snapshot-line">Snapshot: <b>Dec 28, 2026</b> · Last reviewed: <b>Dec 28, 2026</b></div>
   </div>
 
   <div class="card">
@@ -253,7 +256,7 @@
 
       <div class="fineprint">
         <b>If your focus shifts mid-task</b> — the writing turns into a coding problem, or the quick lookup becomes a research deep-dive — come back and re-run this.
-        <br><br><button class="methodology-link" id="methLink">→ Methodology &amp; limits (fit bands, 🌍, ✓ FREE, pricing tiers)</button>
+        <br><br><button class="methodology-link" id="methLink">→ Methodology &amp; limits (fit bands, 🌍, ✓ FREE, ⚠ unconfirmed, pricing tiers)</button>
       </div>
     </div>
   </div>
@@ -261,7 +264,7 @@
   <!-- FULL REFERENCE -->
   <div class="card">
     <div class="ref-heading">Full lineup, for reference</div>
-    <div class="ref-sub">Snapshot: Jul 18, 2026 · Last reviewed: Jul 18, 2026. Price shown as tier ($ / $$ / $$$) with a link to each provider's live pricing — exact per-token rates change too often to mirror reliably here.</div>
+    <div class="ref-sub">Snapshot: Dec 28, 2026 · Last reviewed: Dec 28, 2026. Price shown as tier ($ / $$ / $$$) with a link to each provider's live pricing — exact per-token rates change too often to mirror reliably here.</div>
     <div id="referenceArea"></div>
   </div>
 
@@ -270,7 +273,7 @@
     <div class="modal">
       <button class="modal-close" id="aboutClose">✕</button>
       <h2>Model Router</h2>
-      <p class="dim">Snapshot: July 18, 2026 · Last reviewed: July 18, 2026 · Reviewed monthly</p>
+      <p class="dim">Snapshot: December 28, 2026 · Last reviewed: December 28, 2026 · Reviewed monthly</p>
 
       <h3>What it does</h3>
       <p>Answer two quick questions — what the job is, and how high-stakes it is — and get routed to the right platform among the four this tool covers: Claude, ChatGPT, Gemini, and Perplexity.</p>
@@ -278,6 +281,7 @@
         <li><b>Fit chart</b> — every contender among the four platforms covered, ranked best to next-best, so if the top pick is behind a subscription you don't have, the fallback is right there.</li>
         <li><b>🌍</b> — the lightest model that still genuinely gets the job done. Read this as sufficiency, not environmental accounting: no provider publishes per-query energy or water figures, so this can't and doesn't claim to measure actual resource use — it just flags when you don't need the biggest model for the job.</li>
         <li><b>✓ FREE</b> — usable on that provider's free tier, with usage limits. Free access changes often; verify before counting on it.</li>
+        <li><b>⚠ UNCONFIRMED</b> and <b>? FREE</b> — we couldn't pin this down at the last review, or sources disagreed. The full lineup lists what's missing for each platform. Check with the provider before relying on it.</li>
         <li><b>Tables &amp; context chart</b> — the specs behind the pick: context size, relative price tier, what each model is best for.</li>
       </ul>
 
@@ -288,9 +292,9 @@
       <p>Grok, Llama, Qwen, DeepSeek, Meta AI, and Mistral, among others. Open-weight models like Llama and Qwen can also be run locally, which for cost-sensitive or privacy-sensitive work can be the right answer — just outside this tool's scope for now.</p>
 
       <h3>Methodology &amp; limits</h3>
-      <p>Every model, price tier, and context-window figure comes from provider documentation, official announcements, or well-corroborated reporting — never estimated. Anything that couldn't be confirmed is flagged in that provider's notes rather than guessed.</p>
+      <p>Claude models, prices, and context windows were read directly from Anthropic's documentation. Claude plan details and all ChatGPT, Gemini, and Perplexity details come from web-search summaries, mostly of those companies' own pages, not from opening the pages themselves. Anything unclear or disputed is marked <b>⚠ UNCONFIRMED</b> rather than guessed.</p>
       <p>Fit is shown as a band (<b>Strong fit</b> / <b>Workable</b> / <b>Limited fit</b>), not a numeric score — it's an informed judgment call from published positioning and benchmark claims, not measured data, and a number would suggest more precision than that supports. Where providers actively dispute who's ahead, the tool says so instead of picking a side.</p>
-      <p>Prices are shown as relative tiers ($ / $$ / $$$) with a link to each provider's live pricing page, since exact per-token rates are the fastest-changing field here and the one most likely to go stale between reviews.</p>
+      <p>Prices are shown as relative tiers — for models, based on the developer price for output per million tokens: $ is under $10, $$ is $10 to $20, $$$ is more. App-only features are tiered by the plan they need. Each comes with a link to each provider's live pricing page, since exact per-token rates are the fastest-changing field here and the one most likely to go stale between reviews.</p>
       <p><b>Refresh cycle:</b> reviewed monthly for new model releases; pricing and positioning checked at the same time but may lag reality between reviews. Treat any snapshot as a strong starting point, not a permanent record — for cost-sensitive or high-stakes decisions, check the provider's current docs.</p>
 
       <h3>Tips</h3>
@@ -304,6 +308,13 @@
 <script>
   const PCOLOR = { Claude:'var(--claude)', OpenAI:'var(--openai)', Gemini:'var(--gemini)', Perplexity:'var(--perplexity)' };
 
+  // free: true = confirmed on the provider's free plan; '?' = could not confirm
+  // uc: reason this entry is tagged UNCONFIRMED
+  const UC_GEM_THINK = "Google's help page ties Deep Think to the Ultra plan; other reports say Pro has it too";
+  const UC_ASTRA = "Rolling out in stages since Dec 11, 2026; access in regular chat on Plus may vary";
+  const UC_DR = "Could not confirm which model or plan limits currently apply";
+  const UC_COUNCIL = "Max plan confirmed; Perplexity's own pages disagree on whether Pro also gets it in Computer";
+
   const CATALOG = {
     writing: {
       stakesQ: "How high-stakes is this piece of writing?",
@@ -313,38 +324,38 @@
         {key:'max', label:'As good as it can possibly get, cost isn\'t the concern'}
       ],
       results: {
-        draft: { provider:'Claude', model:'Claude Sonnet 5', why:"You want words on the page fast, not a masterpiece yet. Sonnet 5 handles tone and structure for a real first draft without the overhead.", alt:'',
+        draft: { provider:'Claude', model:'Claude Sonnet 5.6', why:"You want words on the page fast, not a masterpiece yet. Sonnet 5.6 handles tone and structure for a real first draft without the overhead.", alt:'',
           fits:[
-            {provider:'Claude', model:'Sonnet 5', score:95, free:true},
-            {provider:'OpenAI', model:'GPT-5.6 Terra', score:88},
-            {provider:'Gemini', model:'Gemini 3.5 Flash', score:82, free:true},
-            {provider:'OpenAI', model:'GPT-5.5 Instant', score:75, free:true},
-            {provider:'Claude', model:'Haiku 4.5', score:65, eco:true, free:true}
+            {provider:'Claude', model:'Sonnet 5.6', score:95, free:true},
+            {provider:'OpenAI', model:'GPT-6.2 Sol', score:88},
+            {provider:'Gemini', model:'Gemini Helium', score:82, free:'?'},
+            {provider:'OpenAI', model:'GPT-6 Luna', score:75, free:true},
+            {provider:'Claude', model:'Haiku 5.5', score:65, eco:true, free:true}
           ] },
-        final: { provider:'Claude', model:'Claude Opus 4.8', why:"Language that has to hold up — public, official, or persuasive — benefits from tighter reasoning about what a sentence actually implies.", alt:'Gemini 3.1 Pro and GPT-5.6 Terra are close alternatives, especially for writing that leans on dense facts or figures.',
+        final: { provider:'Claude', model:'Claude Opus 5.6', why:"Language that has to hold up — public, official, or persuasive — benefits from tighter reasoning about what a sentence actually implies.", alt:'Gemini Carbon and GPT-6.2 Sol are close alternatives, especially for writing that leans on dense facts or figures.',
           fits:[
-            {provider:'Claude', model:'Opus 4.8', score:95},
-            {provider:'Gemini', model:'Gemini 3.1 Pro', score:88},
-            {provider:'OpenAI', model:'GPT-5.6 Terra', score:86},
-            {provider:'Claude', model:'Sonnet 5', score:80, eco:true, free:true},
-            {provider:'OpenAI', model:'GPT-5.6 Sol', score:78}
+            {provider:'Claude', model:'Opus 5.6', score:95},
+            {provider:'Gemini', model:'Gemini Carbon', score:88},
+            {provider:'OpenAI', model:'GPT-6.2 Sol', score:86},
+            {provider:'Claude', model:'Sonnet 5.6', score:80, eco:true, free:true},
+            {provider:'OpenAI', model:'GPT-6.3 Astra', score:78, uc:UC_ASTRA}
           ] },
-        max: { provider:'Claude', model:'Claude Fable 5', why:"For the piece you'd otherwise hand to your sharpest editor — where wording choices carry real weight and it's worth the premium.", alt:'GPT-5.6 Sol is the closest rival at this tier if you want a second opinion.',
+        max: { provider:'Claude', model:'Claude Fable 5.2', why:"For the piece you'd otherwise hand to your sharpest editor — where wording choices carry real weight and it's worth the premium.", alt:'GPT-6.3 Astra is the closest rival at this tier if you want a second opinion.',
           fits:[
-            {provider:'Claude', model:'Fable 5', score:95},
-            {provider:'OpenAI', model:'GPT-5.6 Sol', score:90},
-            {provider:'Claude', model:'Opus 4.8', score:85, eco:true},
-            {provider:'Gemini', model:'Gemini 3.1 Pro (Deep Think)', score:82},
-            {provider:'OpenAI', model:'GPT-5.6 Terra', score:74}
+            {provider:'Claude', model:'Fable 5.2', score:95},
+            {provider:'OpenAI', model:'GPT-6.3 Astra', score:90, uc:UC_ASTRA},
+            {provider:'Claude', model:'Opus 5.6', score:85, eco:true},
+            {provider:'Gemini', model:'Gemini Deep Think', score:82, uc:UC_GEM_THINK},
+            {provider:'OpenAI', model:'GPT-6.2 Sol', score:74}
           ] }
       },
       table: [
-        {provider:'Claude', model:'Sonnet 5', ctxLabel:'1M', ctxK:1000, price:'$2–3 / $10–15', note:'Everyday drafting'},
-        {provider:'Claude', model:'Opus 4.8', ctxLabel:'1M', ctxK:1000, price:'$5 / $25', note:'Polished, higher-stakes writing'},
-        {provider:'Claude', model:'Fable 5', ctxLabel:'1M', ctxK:1000, price:'$10 / $50', note:'Highest-stakes language work'},
-        {provider:'OpenAI', model:'GPT-5.6 Terra', ctxLabel:'~1.05M', ctxK:1050, price:'$2.50 / $15', note:'Balanced everyday writing'},
-        {provider:'OpenAI', model:'GPT-5.6 Sol', ctxLabel:'~1.05M', ctxK:1050, price:'$5 / $30', note:'Frontier writing & reasoning'},
-        {provider:'Gemini', model:'Gemini 3.1 Pro', ctxLabel:'~1M', ctxK:1000, price:'$2 / $12*', note:'Strong for fact-dense writing'}
+        {provider:'Claude', model:'Sonnet 5.6', ctxLabel:'1M', ctxK:1000, price:'$2 / $10', note:'Everyday drafting'},
+        {provider:'Claude', model:'Opus 5.6', ctxLabel:'1M', ctxK:1000, price:'$4 / $20', note:'Polished, higher-stakes writing'},
+        {provider:'Claude', model:'Fable 5.2', ctxLabel:'1M', ctxK:1000, price:'$8 / $40', note:'Highest-stakes language work'},
+        {provider:'OpenAI', model:'GPT-6.2 Sol', ctxLabel:'~1.05M', ctxK:1050, price:'$2 / $10', note:'Balanced everyday writing'},
+        {provider:'OpenAI', model:'GPT-6.3 Astra', ctxLabel:'~1.05M', ctxK:1050, price:'$8 / $40', note:'Frontier writing & reasoning', uc:UC_ASTRA},
+        {provider:'Gemini', model:'Gemini Carbon', ctxLabel:'~1M', ctxK:1000, price:'$4 / $20', note:'Strong for fact-dense writing'}
       ]
     },
     build: {
@@ -355,38 +366,39 @@
         {key:'max', label:'The hardest version of this — long, complex, expensive to get wrong'}
       ],
       results: {
-        draft: { provider:'Gemini', model:'Gemini 3.5 Flash', why:"Near-frontier coding quality at Flash-tier cost and speed — good for iterating fast, especially across large codebases.", alt:'Claude Sonnet 5 is equally strong if you\'re already working inside Claude Code.',
+        draft: { provider:'Gemini', model:'Gemini Helium', why:"Google's fast, lower-cost model with room for a large codebase — good for iterating quickly. It only launched Dec 18, 2026, so treat this as a close call rather than a settled one.", alt:'Claude Sonnet 5.6 is equally strong if you\'re already working inside Claude Code.',
           fits:[
-            {provider:'Gemini', model:'Gemini 3.5 Flash', score:94, eco:true, free:true},
-            {provider:'Claude', model:'Sonnet 5', score:92, free:true},
-            {provider:'OpenAI', model:'GPT-5.6 Luna', score:82},
-            {provider:'Gemini', model:'Gemini 3.1 Flash-Lite', score:68},
-            {provider:'Claude', model:'Haiku 4.5', score:64, free:true}
+            {provider:'Gemini', model:'Gemini Helium', score:94, eco:true, free:'?'},
+            {provider:'Claude', model:'Sonnet 5.6', score:92, free:true},
+            {provider:'OpenAI', model:'GPT-6 Luna', score:82, free:true},
+            {provider:'Gemini', model:'Gemini 3.5 Flash-Lite', score:68, free:'?'},
+            {provider:'Claude', model:'Haiku 5.5', score:64, free:true}
           ] },
-        final: { provider:'Claude', model:'Claude Opus 4.8', why:"The reliable pick for architecture decisions, multi-file logic, and sessions where you need to trust the output.", alt:'GPT-5.6 Terra is a capable, cheaper alternative for the same tier of work.',
+        final: { provider:'Claude', model:'Claude Opus 5.6', why:"A strong pick for architecture decisions, multi-file logic, and sessions where you need to trust the output.", alt:'This one is close: GPT-6.3 Astra narrowly beat the previous Opus (5.5) on one public coding benchmark, and we found no published comparison with Opus 5.6 yet. GPT-6.2 Sol is a capable, cheaper alternative.',
           fits:[
-            {provider:'Claude', model:'Opus 4.8', score:94},
-            {provider:'OpenAI', model:'GPT-5.6 Terra', score:89},
-            {provider:'Gemini', model:'Gemini 3.5 Flash', score:87},
-            {provider:'Claude', model:'Sonnet 5', score:85, eco:true, free:true},
-            {provider:'OpenAI', model:'GPT-5.6 Sol', score:84}
+            {provider:'Claude', model:'Opus 5.6', score:93},
+            {provider:'OpenAI', model:'GPT-6.3 Astra', score:92, uc:UC_ASTRA},
+            {provider:'OpenAI', model:'GPT-6.2 Sol', score:89},
+            {provider:'Gemini', model:'Gemini 4 Neon', score:87},
+            {provider:'Claude', model:'Sonnet 5.6', score:85, eco:true, free:true}
           ] },
-        max: { provider:'Multiple', model:'Contested — try two head-to-head', why:"This is a genuine three-way fight right now. OpenAI claims GPT-5.6 Sol edges out Fable 5 on its own Coding Agent Index; Anthropic's data has Fable 5 ahead on long-horizon reliability. Gemini 3.5 Flash is competitive too, especially on huge codebases via its context window.", alt:'Worth running your actual task on two of these before committing — benchmark claims here shift monthly.',
+        max: { provider:'Multiple', model:'Contested — try two head-to-head', why:"This is a genuine three-way fight right now, and the leader changes with the test. Third-party rankings put GPT-6.3 Astra slightly ahead of Claude Fable 5.2 on Terminal-Bench 4.1 (about 68% to 66%), and Gemini 4 Neon first on CursorBench 4.1.", alt:'Worth running your actual task on two of these before committing — we saw these scores on ranking sites, not the official leaderboards, and they shift monthly.',
           fits:[
-            {provider:'OpenAI', model:'GPT-5.6 Sol', score:93},
-            {provider:'Claude', model:'Fable 5', score:93},
-            {provider:'Gemini', model:'Gemini 3.5 Flash', score:87, eco:true, free:true},
-            {provider:'Claude', model:'Opus 4.8', score:85},
-            {provider:'OpenAI', model:'GPT-5.6 Terra', score:80}
+            {provider:'OpenAI', model:'GPT-6.3 Astra', score:93, uc:UC_ASTRA},
+            {provider:'Claude', model:'Fable 5.2', score:93},
+            {provider:'Gemini', model:'Gemini 4 Neon', score:88, eco:true},
+            {provider:'Claude', model:'Opus 5.6', score:87},
+            {provider:'OpenAI', model:'GPT-6.2 Sol', score:80}
           ] }
       },
       table: [
-        {provider:'Gemini', model:'Gemini 3.5 Flash', ctxLabel:'~1M', ctxK:1000, price:'Flash-tier (check current)', note:'Huge codebases, fast iteration'},
-        {provider:'Claude', model:'Sonnet 5', ctxLabel:'1M', ctxK:1000, price:'$2–3 / $10–15', note:'Everyday production coding'},
-        {provider:'Claude', model:'Opus 4.8', ctxLabel:'1M', ctxK:1000, price:'$5 / $25', note:'Architecture, long agent runs'},
-        {provider:'OpenAI', model:'GPT-5.6 Terra', ctxLabel:'~1.05M', ctxK:1050, price:'$2.50 / $15', note:'Balanced coding workhorse'},
-        {provider:'OpenAI', model:'GPT-5.6 Sol', ctxLabel:'~1.05M', ctxK:1050, price:'$5 / $30', note:'Claims top coding-agent benchmark'},
-        {provider:'Claude', model:'Fable 5', ctxLabel:'1M', ctxK:1000, price:'$10 / $50', note:'Long-horizon agentic coding'}
+        {provider:'Gemini', model:'Gemini Helium', ctxLabel:'~1M', ctxK:1000, price:'$1.50 / $7.50', note:'Fast iteration on large codebases'},
+        {provider:'Gemini', model:'Gemini 4 Neon', ctxLabel:'~1M', ctxK:1000, price:'$3 / $15', note:'Harder coding at mid-range cost'},
+        {provider:'Claude', model:'Sonnet 5.6', ctxLabel:'1M', ctxK:1000, price:'$2 / $10', note:'Everyday production coding'},
+        {provider:'Claude', model:'Opus 5.6', ctxLabel:'1M', ctxK:1000, price:'$4 / $20', note:'Architecture, long agent runs'},
+        {provider:'OpenAI', model:'GPT-6.2 Sol', ctxLabel:'~1.05M', ctxK:1050, price:'$2 / $10', note:'Balanced coding workhorse'},
+        {provider:'OpenAI', model:'GPT-6.3 Astra', ctxLabel:'~1.05M', ctxK:1050, price:'$8 / $40', note:'OpenAI flagship for hard coding', uc:UC_ASTRA},
+        {provider:'Claude', model:'Fable 5.2', ctxLabel:'1M', ctxK:1000, price:'$8 / $40', note:'Long-horizon agentic coding'}
       ]
     },
     think: {
@@ -397,37 +409,38 @@
         {key:'max', label:'The hardest version — I\'d want a second opinion if I could get one'}
       ],
       results: {
-        draft: { provider:'Claude', model:'Claude Sonnet 5', why:"A solid first pass at untangling a messy problem — well within its range.", alt:'',
+        draft: { provider:'Claude', model:'Claude Sonnet 5.6', why:"A solid first pass at untangling a messy problem — well within its range.", alt:'',
           fits:[
-            {provider:'Claude', model:'Sonnet 5', score:93, free:true},
-            {provider:'OpenAI', model:'GPT-5.6 Terra', score:88},
-            {provider:'Gemini', model:'Gemini 3.5 Flash', score:86, eco:true, free:true},
-            {provider:'Perplexity', model:'Sonar Reasoning Pro', score:72},
-            {provider:'OpenAI', model:'GPT-5.6 Luna', score:70}
+            {provider:'Claude', model:'Sonnet 5.6', score:93, free:true},
+            {provider:'OpenAI', model:'GPT-6.2 Sol', score:88},
+            {provider:'Gemini', model:'Gemini Helium', score:86, eco:true, free:'?'},
+            {provider:'Perplexity', model:'Pro Search', score:72, free:true},
+            {provider:'OpenAI', model:'GPT-6 Luna', score:70, free:true}
           ] },
-        final: { provider:'Claude', model:'Claude Opus 4.8', why:"Built for careful multi-step reasoning where a wrong conclusion actually costs you.", alt:'Gemini 3.1 Pro (with Deep Think enabled) is a strong alternative for research-grade problems.',
+        final: { provider:'Claude', model:'Claude Opus 5.6', why:"Built for careful multi-step reasoning where a wrong conclusion actually costs you.", alt:'Gemini Deep Think is a strong alternative for research-grade problems, if your plan includes it.',
           fits:[
-            {provider:'Claude', model:'Opus 4.8', score:94},
-            {provider:'Gemini', model:'Gemini 3.1 Pro (Deep Think)', score:90},
-            {provider:'OpenAI', model:'GPT-5.6 Sol', score:88},
-            {provider:'Claude', model:'Sonnet 5', score:82, eco:true, free:true},
-            {provider:'Perplexity', model:'Sonar Reasoning Pro', score:70}
+            {provider:'Claude', model:'Opus 5.6', score:94},
+            {provider:'Gemini', model:'Gemini Deep Think', score:90, uc:UC_GEM_THINK},
+            {provider:'OpenAI', model:'GPT-6.3 Astra', score:88, uc:UC_ASTRA},
+            {provider:'Claude', model:'Sonnet 5.6', score:82, eco:true, free:true},
+            {provider:'Perplexity', model:'Pro Search', score:70, free:true}
           ] },
-        max: { provider:'Multiple', model:'Frontier reasoning, cross-checked', why:"Claude Fable 5, Gemini 3.1 Pro's Deep Think mode, and GPT-5.6 Sol are all positioned as frontier reasoning options right now — none has a clean, settled lead.", alt:'For genuinely high-stakes calls, Perplexity\'s Model Council (Max plan) runs Claude, GPT, and Gemini in parallel and shows you exactly where they disagree — the closest thing to a second opinion.',
+        max: { provider:'Multiple', model:'Frontier reasoning, cross-checked', why:"Claude Fable 5.2, Gemini's Deep Think mode, and GPT-6.3 Astra are all positioned as frontier reasoning options right now — we found no clean, settled lead.", alt:'For genuinely high-stakes calls, Perplexity\'s Model Council (Max plan) runs several models in parallel and shows you where they disagree — the closest thing to a second opinion.',
           fits:[
-            {provider:'Claude', model:'Fable 5', score:93},
-            {provider:'Gemini', model:'Gemini 3.1 Pro (Deep Think)', score:92},
-            {provider:'OpenAI', model:'GPT-5.6 Sol', score:92},
-            {provider:'Perplexity', model:'Model Council (Max)', score:88},
-            {provider:'Claude', model:'Opus 4.8', score:84, eco:true}
+            {provider:'Claude', model:'Fable 5.2', score:93},
+            {provider:'Gemini', model:'Gemini Deep Think', score:92, uc:UC_GEM_THINK},
+            {provider:'OpenAI', model:'GPT-6.3 Astra', score:92, uc:UC_ASTRA},
+            {provider:'Perplexity', model:'Model Council', score:88, uc:UC_COUNCIL},
+            {provider:'Claude', model:'Opus 5.6', score:84, eco:true}
           ] }
       },
       table: [
-        {provider:'Claude', model:'Opus 4.8', ctxLabel:'1M', ctxK:1000, price:'$5 / $25', note:'Careful multi-step reasoning'},
-        {provider:'Claude', model:'Fable 5', ctxLabel:'1M', ctxK:1000, price:'$10 / $50', note:'Frontier reasoning ceiling'},
-        {provider:'Gemini', model:'Gemini 3.1 Pro (Deep Think)', ctxLabel:'~1M', ctxK:1000, price:'$2 / $12*+', note:'Research-grade, large context'},
-        {provider:'OpenAI', model:'GPT-5.6 Sol', ctxLabel:'~1.05M', ctxK:1050, price:'$5 / $30', note:'Frontier reasoning contender'},
-        {provider:'Perplexity', model:'Model Council', ctxLabel:'—', ctxK:0, price:'Included with Max ($200/mo)', note:'Runs 3 models in parallel, surfaces disagreement'}
+        {provider:'Claude', model:'Opus 5.6', ctxLabel:'1M', ctxK:1000, price:'$4 / $20', note:'Careful multi-step reasoning'},
+        {provider:'Claude', model:'Fable 5.2', ctxLabel:'1M', ctxK:1000, price:'$8 / $40', note:'Frontier reasoning ceiling'},
+        {provider:'Gemini', model:'Gemini Carbon', ctxLabel:'~1M', ctxK:1000, price:'$4 / $20', note:'Google\'s top reasoning model'},
+        {provider:'Gemini', model:'Gemini Deep Think', ctxLabel:'—', ctxK:0, price:'Ultra plan', note:'Extra-deep mode for research-grade problems', uc:UC_GEM_THINK},
+        {provider:'OpenAI', model:'GPT-6.3 Astra', ctxLabel:'~1.05M', ctxK:1050, price:'$8 / $40', note:'Frontier reasoning contender', uc:UC_ASTRA},
+        {provider:'Perplexity', model:'Model Council', ctxLabel:'—', ctxK:0, price:'Included with Max ($200/mo)', note:'Runs several models in parallel, surfaces disagreement', uc:UC_COUNCIL}
       ]
     },
     research: {
@@ -438,54 +451,54 @@
         {key:'exhaustive', label:'Exhaustive — a full report worth waiting for'}
       ],
       results: {
-        quick: { provider:'Perplexity', model:'Sonar', why:"Fast, cited, cheap — built for exactly this. Perplexity is an answer engine, not a chatbot: every response comes with citations so you can check the sources yourself.", alt:'',
+        quick: { provider:'Perplexity', model:'Perplexity Search', why:"Fast and cited — built for exactly this. Perplexity is an answer engine, not a chatbot: answers come with citations so you can check the sources yourself.", alt:'Perplexity is merging Search into a new layout, so you may see this labeled "Instant" instead.',
           fits:[
-            {provider:'Perplexity', model:'Sonar', score:95, eco:true, free:true},
-            {provider:'Gemini', model:'Gemini 3.5 Flash (grounded)', score:82, free:true},
-            {provider:'OpenAI', model:'GPT-5.5 Instant (web)', score:80, free:true},
-            {provider:'Claude', model:'Sonnet 5 (web search)', score:78}
+            {provider:'Perplexity', model:'Search', score:95, eco:true, free:true},
+            {provider:'Gemini', model:'Gemini Helium (web)', score:82, free:'?'},
+            {provider:'OpenAI', model:'GPT-6 Luna (web)', score:80, free:'?'},
+            {provider:'Claude', model:'Sonnet 5.6 (web search)', score:78, free:true}
           ] },
-        broad: { provider:'Perplexity', model:'Sonar Pro', why:"Wider retrieval and a larger context window for research that needs more than a one-line answer.", alt:'',
+        broad: { provider:'Perplexity', model:'Perplexity Pro Search', why:"Goes further than a one-line answer, pulling in more sources and context. Free accounts get a limited number; the Pro plan gets more.", alt:'',
           fits:[
-            {provider:'Perplexity', model:'Sonar Pro', score:94, eco:true},
-            {provider:'Perplexity', model:'Sonar Reasoning Pro', score:86},
-            {provider:'Claude', model:'Opus 4.8 (research)', score:82},
-            {provider:'Gemini', model:'Gemini 3.1 Pro (grounded)', score:82},
-            {provider:'OpenAI', model:'GPT-5.6 Terra (web)', score:78}
+            {provider:'Perplexity', model:'Pro Search', score:94, eco:true, free:true},
+            {provider:'Perplexity', model:'Deep Research', score:86, uc:UC_DR},
+            {provider:'Claude', model:'Opus 5.6 (research)', score:82},
+            {provider:'Gemini', model:'Gemini Carbon (web)', score:82},
+            {provider:'OpenAI', model:'GPT-6.2 Sol (web)', score:78}
           ] },
-        exhaustive: { provider:'Perplexity', model:'Sonar Deep Research', why:"Synthesizes across hundreds of sources into a full report — expect it to take real time to run.", alt:'For something high-stakes, Model Council (Perplexity Max) cross-checks Claude, GPT, and Gemini on the same question simultaneously.',
+        exhaustive: { provider:'Perplexity', model:'Perplexity Deep Research', why:"Works through many sources and writes them up as a full report — expect it to take real time to run.", alt:'For something high-stakes, Model Council (Perplexity Max) cross-checks several models on the same question at once.',
           fits:[
-            {provider:'Perplexity', model:'Sonar Deep Research', score:94},
-            {provider:'OpenAI', model:'GPT-5.6 Sol (deep research)', score:87},
-            {provider:'Gemini', model:'Gemini Deep Research', score:86},
-            {provider:'Claude', model:'Claude Research (Opus 4.8)', score:85},
-            {provider:'Perplexity', model:'Model Council (Max)', score:83}
+            {provider:'Perplexity', model:'Deep Research', score:94, uc:UC_DR},
+            {provider:'OpenAI', model:'ChatGPT deep research', score:87, uc:UC_DR},
+            {provider:'Gemini', model:'Gemini Deep Research', score:86, uc:UC_DR},
+            {provider:'Claude', model:'Claude Research (Opus 5.6)', score:85},
+            {provider:'Perplexity', model:'Model Council', score:83, uc:UC_COUNCIL}
           ] }
       },
       table: [
-        {provider:'Perplexity', model:'Sonar', ctxLabel:'128K', ctxK:128, price:'$1 / $1', note:'Fast, cited answers'},
-        {provider:'Perplexity', model:'Sonar Pro', ctxLabel:'200K', ctxK:200, price:'Check docs.perplexity.ai', note:'Deeper retrieval, more sources'},
-        {provider:'Perplexity', model:'Sonar Reasoning Pro', ctxLabel:'128K', ctxK:128, price:'Check docs.perplexity.ai', note:'Chain-of-thought + live search'},
-        {provider:'Perplexity', model:'Sonar Deep Research', ctxLabel:'—', ctxK:0, price:'Multi-component billing', note:'Exhaustive multi-source reports'}
+        {provider:'Perplexity', model:'Search', ctxLabel:'—', ctxK:0, price:'Free plan', note:'Fast, cited answers'},
+        {provider:'Perplexity', model:'Pro Search', ctxLabel:'—', ctxK:0, price:'Limited on Free, more on Pro', note:'More sources, more context'},
+        {provider:'Perplexity', model:'Deep Research', ctxLabel:'—', ctxK:0, price:'Pro and Max plans', note:'Long multi-source reports', uc:UC_DR},
+        {provider:'Perplexity', model:'Model Council', ctxLabel:'—', ctxK:0, price:'Included with Max ($200/mo)', note:'Several models cross-checked', uc:UC_COUNCIL}
       ]
     }
   };
 
   const QUICK_RESULT = {
     provider:'Multiple', model:'Whichever platform you\'re already in',
-    why:"Claude Haiku 4.5, GPT-5.6 Luna, Gemini 3.1 Flash-Lite, and Perplexity Sonar all handle fast, routine, high-volume work well. Don't overthink the cheap stuff — pick whichever app is already open.",
+    why:"Claude Haiku 5.5, GPT-6 Luna, Gemini 3.5 Flash-Lite, and Perplexity Search all suit fast, routine work. Don't overthink the cheap stuff — pick whichever app is already open.",
     alt:'',
     fits:[
-      {provider:'OpenAI', model:'GPT-5.6 Luna', score:90},
-      {provider:'Claude', model:'Haiku 4.5', score:89, free:true},
-      {provider:'Gemini', model:'Gemini 3.1 Flash-Lite', score:88, eco:true},
-      {provider:'Perplexity', model:'Sonar', score:85, free:true}
+      {provider:'OpenAI', model:'GPT-6 Luna', score:90, eco:true, free:true},
+      {provider:'Claude', model:'Haiku 5.5', score:90, eco:true, free:true},
+      {provider:'Gemini', model:'Gemini 3.5 Flash-Lite', score:88, free:'?'},
+      {provider:'Perplexity', model:'Search', score:85, free:true}
     ],
     table: [
-      {provider:'Claude', model:'Haiku 4.5', ctxLabel:'~200K', ctxK:200, price:'$1 / $5', note:'Fast, cheap, reliable'},
-      {provider:'OpenAI', model:'GPT-5.6 Luna', ctxLabel:'~1.05M', ctxK:1050, price:'$1 / $6', note:'Fastest, cheapest new-gen GPT'},
-      {provider:'Gemini', model:'Gemini 3.1 Flash-Lite', ctxLabel:'~1M', ctxK:1000, price:'Lowest in Gemini lineup', note:'Low latency, high volume'},
-      {provider:'Perplexity', model:'Sonar', ctxLabel:'128K', ctxK:128, price:'$1 / $1', note:'If it needs to be grounded in the live web'}
+      {provider:'Claude', model:'Haiku 5.5', ctxLabel:'1M', ctxK:1000, price:'from $0.10 / $0.50', note:'Fast, very cheap, high volume'},
+      {provider:'OpenAI', model:'GPT-6 Luna', ctxLabel:'~1.05M', ctxK:1050, price:'$0.10 / $0.50', note:'Free-plan default in ChatGPT'},
+      {provider:'Gemini', model:'Gemini 3.5 Flash-Lite', ctxLabel:'~1M', ctxK:1000, price:'$0.30 / $2.50', note:'Low latency, high volume', uc:'Could not confirm its exact context window'},
+      {provider:'Perplexity', model:'Search', ctxLabel:'—', ctxK:0, price:'Free plan', note:'If it needs to be grounded in the live web'}
     ]
   };
 
@@ -522,6 +535,10 @@
     return {label:'Limited fit', pct:32};
   }
 
+  function ucTag(reason){
+    return reason ? ` <span class="uc-tag" title="${reason}">⚠ UNCONFIRMED</span>` : '';
+  }
+
   function renderFits(fits){
     const area = document.getElementById('fitArea');
     if(!fits || !fits.length){ area.innerHTML = ''; return; }
@@ -531,9 +548,9 @@
       const isTop = i===0 || f.score===sorted[0].score;
       const band = bandFor(f.score);
       const eco = f.eco ? ' <span title="Lightest model that still gets this job done — a sufficiency call, not a measured resource comparison">🌍</span>' : '';
-      const free = f.free ? ' <span style="color:var(--openai); font-size:9px; letter-spacing:0.04em;" title="Usable on this provider\'s free tier (with usage limits)">✓ FREE</span>' : '';
+      const free = f.free === '?' ? ' <span class="uc-tag" title="Could not confirm whether this is on the free plan">? FREE</span>' : f.free ? ' <span style="color:var(--openai); font-size:9px; letter-spacing:0.04em;" title="Usable on this provider\'s free tier (with usage limits)">✓ FREE</span>' : '';
       html += `<div class="bar-row">
-        <div class="bar-name">${f.provider} — ${f.model}${eco}${free}</div>
+        <div class="bar-name">${f.provider} — ${f.model}${eco}${free}${ucTag(f.uc)}</div>
         <div class="bar-track"><div class="bar-fill" style="width:${band.pct}%; background:${isTop ? 'var(--amber)' : providerVar(f.provider)}; ${isTop?'':'opacity:0.75;'}"></div></div>
         <div class="bar-val">${band.label}</div>
       </div>`;
@@ -564,27 +581,29 @@
     Perplexity: { product:'https://www.perplexity.ai/', pricing:'https://www.perplexity.ai/pro' }
   };
 
+  // Tier rule (API output price per 1M tokens): $ under $10, $$ $10–20, $$$ above $20.
+  // Plan-only features are tiered by the plan they need.
   const PRICE_TIER = {
-    'Claude Fable 5':'$$$', 'Fable 5':'$$$',
-    'Claude Opus 4.8':'$$', 'Opus 4.8':'$$',
-    'Claude Sonnet 5':'$$', 'Sonnet 5':'$$',
-    'Claude Haiku 4.5':'$', 'Haiku 4.5':'$',
-    'Claude Mythos 5':'restricted',
-    'GPT-5.6 Sol':'$$$',
-    'GPT-5.6 Terra':'$$',
-    'GPT-5.6 Luna':'$',
-    'GPT-5.5 Instant':'$',
-    'ChatGPT Work (agent)':'$$$',
-    'Gemini 3.1 Pro (Deep Think)':'$$$',
-    'Gemini 3.1 Pro':'$$',
-    'Gemini 3.5 Flash':'$',
-    'Gemini 3.1 Flash-Lite':'$',
-    'Sonar Deep Research':'$$$',
-    'Sonar Reasoning Pro':'$$',
-    'Sonar Pro':'$$',
-    'Sonar':'$',
-    'Model Council (Max)':'$$$',
-    'Model Council':'$$$'
+    'Claude Fable 5.2':'$$$', 'Fable 5.2':'$$$',
+    'Claude Opus 5.6':'$$', 'Opus 5.6':'$$',
+    'Claude Sonnet 5.6':'$$', 'Sonnet 5.6':'$$',
+    'Claude Haiku 5.5':'$', 'Haiku 5.5':'$',
+    'Claude Mythos 5.2':'restricted',
+    'GPT-6.3 Astra':'$$$',
+    'GPT-6.2 Sol':'$$',
+    'GPT-6 Luna':'$',
+    'ChatGPT Work (agent)':'$$',
+    'Gemini Deep Think':'$$$',
+    'Gemini Carbon':'$$',
+    'Gemini 4 Neon':'$$',
+    'Gemini Helium':'$',
+    'Gemini 3.5 Flash-Lite':'$',
+    'Search':'$',
+    'Pro Search':'$$',
+    'Deep Research':'$$',
+    'Model Council':'$$$',
+    'Sonar (API)':'$',
+    'Hydra 1 Flash (API)':'$'
   };
 
   function priceTier(modelName){
@@ -607,7 +626,7 @@
         <td>${r.model}</td>
         <td>${r.ctxLabel}</td>
         <td>${tierText}${links.pricing ? ` <a href="${links.pricing}" target="_blank" rel="noopener" class="pricing-link">pricing ↗</a>` : ''}</td>
-        <td class="note-col">${r.note}</td>
+        <td class="note-col">${r.note}${r.uc ? `<br>${ucTag(r.uc)} ${r.uc}.` : ''}</td>
       </tr>`;
     });
     t.innerHTML = html;
@@ -672,44 +691,63 @@
   const REFERENCE = {
     Claude: {
       color:'var(--claude)',
-      note:'Disclosure: this tool was built with Claude. The routing logic treats all four platforms by the same standard, but you deserve to know that when weighing its calls.',
+      note:'Disclosure: this tool was built with Claude. The routing logic treats all four platforms by the same standard, but you deserve to know that when weighing its calls. The Free plan includes Sonnet and Haiku; Opus and Research need a paid plan. Fable costs extra credits on Pro and is included, with a cap, on Max and Ultra.',
+      gaps:['Which Haiku version the Free plan runs. Anthropic\'s pricing page just says "Haiku".'],
       rows:[
-        {model:'Claude Fable 5', ctx:'1M', price:'$10 / $50', note:'Top public tier — long-horizon reasoning, agentic coding, vision'},
-        {model:'Claude Opus 4.8', ctx:'1M', price:'$5 / $25', note:'Complex agentic work, enterprise reasoning'},
-        {model:'Claude Sonnet 5', ctx:'1M', price:'$2–3 / $10–15', note:'Default for most everyday and production work'},
-        {model:'Claude Haiku 4.5', ctx:'~200K', price:'$1 / $5', note:'Fast, cheap, high-volume tasks'},
-        {model:'Claude Mythos 5', ctx:'1M', price:'Restricted access', note:'Project Glasswing partners only, not public'}
+        {model:'Claude Fable 5.2', ctx:'1M', price:'$8 / $40', note:'Top public tier — demanding reasoning, long-horizon agentic work'},
+        {model:'Claude Opus 5.6', ctx:'1M', price:'$4 / $20', note:'Long-running agentic coding and knowledge work'},
+        {model:'Claude Sonnet 5.6', ctx:'1M', price:'$2 / $10', note:'Best mix of speed and intelligence for everyday work'},
+        {model:'Claude Haiku 5.5', ctx:'1M', price:'from $0.10 / $0.50', note:'Fast, cheap, high-volume tasks'},
+        {model:'Claude Mythos 5.2', ctx:'1M', price:'Restricted access', note:'Verified organizations only, not public'}
       ]
     },
     OpenAI: {
       color:'var(--openai)',
-      note:'ChatGPT is the app; GPT-5.x are the models inside it. The free tier runs GPT-5.5 Instant by default — the flagship models below are what paid plans and the API unlock.',
+      note:'ChatGPT is the app; the GPT-6 family are the models inside it. Free and Go plans run GPT-6 Luna. Sol and Astra are what paid plans and the API unlock.',
+      gaps:[
+        'Who has GPT-6.3 Astra today. It was announced Dec 11, 2026 and is reaching paid plans in stages.',
+        'Which model and plan limits ChatGPT\'s deep research uses now.',
+        'Whether web search is unlimited on the free plan.'
+      ],
       rows:[
-        {model:'GPT-5.6 Sol', ctx:'~1.05M', price:'$5 / $30', note:'Flagship — coding, cyber, complex professional work'},
-        {model:'GPT-5.6 Terra', ctx:'~1.05M', price:'$2.50 / $15', note:'Balanced intelligence and cost'},
-        {model:'GPT-5.6 Luna', ctx:'~1.05M', price:'$1 / $6', note:'Fastest, most cost-efficient of the new family'},
-        {model:'GPT-5.5 Instant', ctx:'~1M', price:'Default in ChatGPT app', note:'What most people get automatically; GPT-5.4 retires Jul 23, 2026'},
-        {model:'ChatGPT Work (agent)', ctx:'—', price:'Paid ChatGPT plans', note:'GPT-5.6-powered agent that executes whole workflows end-to-end'}
+        {model:'GPT-6.3 Astra', ctx:'~1.05M', price:'$8 / $40', note:'Flagship — coding, visual design, professional work', uc:UC_ASTRA},
+        {model:'GPT-6.2 Sol', ctx:'~1.05M', price:'$2 / $10', note:'Balanced intelligence and cost'},
+        {model:'GPT-6 Luna', ctx:'~1.05M', price:'$0.10 / $0.50', note:'Low-cost, high-volume; what free users get'},
+        {model:'ChatGPT Work (agent)', ctx:'—', price:'Paid ChatGPT plans', note:'Agent for longer tasks; not included on Free or Go'}
       ]
     },
     Gemini: {
       color:'var(--gemini)',
-      note:'Gemini per-token rates apply to prompts up to 200K tokens; longer prompts move to a higher long-context rate.',
+      note:'Context sizes below are for developers. In the Gemini app, Google lists 32K without a plan, 128K on AI Plus, and 1M on AI Pro and Ultra. Carbon and Neon have no free API tier.',
+      gaps:[
+        'Which model free Gemini app users get. Reports disagree, so Gemini entries show "? FREE".',
+        'Which plans include Deep Think. Google\'s help page says Ultra only; some reports say Pro too.',
+        'Which model Gemini Deep Research uses now.',
+        'The exact context window for 3.5 Flash-Lite.'
+      ],
       rows:[
-        {model:'Gemini 3.1 Pro', ctx:'~1M (some report 2M)', price:'$2 / $12*', note:'Flagship reasoning, largest context, Deep Think mode for hardest problems'},
-        {model:'Gemini 3.5 Flash', ctx:'~1M', price:'Flash-tier (check current)', note:'Near-Pro coding & agent quality at Flash cost/speed'},
-        {model:'Gemini 3.1 Flash-Lite', ctx:'~1M', price:'Lowest in lineup', note:'Cheapest, lowest-latency option'}
+        {model:'Gemini Carbon', ctx:'~1M', price:'$4 / $20', note:'Top reasoning model in the Gemini 4 family'},
+        {model:'Gemini 4 Neon', ctx:'~1M', price:'$3 / $15', note:'Middle of the lineup; included in the AI Pro plan'},
+        {model:'Gemini Helium', ctx:'~1M', price:'$1.50 / $7.50', note:'Fast, high-volume model; launched Dec 18, 2026'},
+        {model:'Gemini 3.5 Flash-Lite', ctx:'~1M', price:'$0.30 / $2.50', note:'Lightest option listed here', uc:'Could not confirm its exact context window'},
+        {model:'Gemini Deep Think', ctx:'—', price:'Ultra plan', note:'Extra-deep reasoning mode in the app', uc:UC_GEM_THINK}
       ]
     },
     Perplexity: {
       color:'var(--perplexity)',
-      note:'Different by design: every answer comes with citations to its sources. Its own Sonar models handle the searching; on paid plans you can also run Claude, GPT, and Gemini models inside it.',
+      note:'Different by design: answers come with citations to their sources. This list now uses the names you see in the app. The older Sonar Pro, Sonar Reasoning Pro and Sonar Deep Research were developer names, and Perplexity ended support for that service on Sep 27, 2026.',
+      gaps:[
+        'Current Deep Research limits. Perplexity\'s own help pages disagree.',
+        'Whether Pro subscribers get Model Council. Max is confirmed.',
+        'Whether you\'ll see "Search" or the newer "Instant" label; the change is rolling out gradually.'
+      ],
       rows:[
-        {model:'Sonar', ctx:'128K', price:'$1 / $1', note:'Fast, cited, everyday search-grounded answers'},
-        {model:'Sonar Pro', ctx:'200K', price:'Check docs.perplexity.ai', note:'Deeper retrieval, more sources per query'},
-        {model:'Sonar Reasoning Pro', ctx:'128K', price:'Check docs.perplexity.ai', note:'Chain-of-thought reasoning + live search'},
-        {model:'Sonar Deep Research', ctx:'—', price:'Multi-component billing', note:'Exhaustive reports across hundreds of sources'},
-        {model:'Model Council', ctx:'—', price:'Included with Max ($200/mo)', note:'Runs Claude, GPT, and Gemini in parallel, synthesizes'}
+        {model:'Search', ctx:'—', price:'Free plan', note:'Fast, cited, everyday answers'},
+        {model:'Pro Search', ctx:'—', price:'Limited on Free, more on Pro', note:'More sources per question'},
+        {model:'Deep Research', ctx:'—', price:'Pro and Max plans', note:'Long, report-style answers', uc:UC_DR},
+        {model:'Model Council', ctx:'—', price:'Included with Max ($200/mo)', note:'Runs several models in parallel and compares them', uc:UC_COUNCIL},
+        {model:'Sonar (API)', ctx:'—', price:'$0.25 / $2.50', note:'For developers'},
+        {model:'Hydra 1 Flash (API)', ctx:'~1M', price:'$0.15 / $0.50', note:'For developers; added Dec 16, 2026'}
       ]
     }
   };
@@ -734,9 +772,13 @@
       p.rows.forEach(r=>{
         const tier = priceTier(r.model);
         const tierText = tier === 'restricted' ? 'Restricted' : tier;
-        html += `<tr><td>${r.model}</td><td>${r.ctx}</td><td>${tierText}</td><td class="note-col">${r.note}</td></tr>`;
+        html += `<tr><td>${r.model}</td><td>${r.ctx}</td><td>${tierText}</td><td class="note-col">${r.note}${r.uc ? `<br>${ucTag(r.uc)} ${r.uc}.` : ''}</td></tr>`;
       });
-      html += `</table></div>`;
+      html += `</table>`;
+      if(p.gaps && p.gaps.length){
+        html += `<div class="provider-note"><span class="uc-tag">⚠ Not confirmed</span><ul class="gaps">${p.gaps.map(g=>`<li>${g}</li>`).join('')}</ul></div>`;
+      }
+      html += `</div>`;
     });
     area.innerHTML = html;
   }
