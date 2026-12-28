@@ -4,39 +4,43 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Which AI When: A beginner's guide to choosing an AI tool</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cpath fill=%22%23398CDB%22 d=%22M12 8 C12 24 14 32 11 44 C24 48 40 60 50 90 C60 60 76 48 89 44 C86 32 88 24 88 8 C77 13 69 20 63 28 C54 25 46 25 37 28 C31 20 23 13 12 8 Z%22/%3E%3Cpath fill=%22%23E0E8F0%22 d=%22M11 44 C17 62 34 74 50 90 C42 64 28 50 11 44 Z M89 44 C83 62 66 74 50 90 C58 64 72 50 89 44 Z%22/%3E%3Cpath fill=%22%23060A12%22 d=%22M18 17 C19 25 20 30 19 36 C23 32 27 30 31 29 C27 24 23 20 18 17 Z M82 17 C81 25 80 30 81 36 C77 32 73 30 69 29 C73 24 77 20 82 17 Z M45 82 C48 79 52 79 55 82 L50 90 Z%22/%3E%3Ccircle cx=%2237%22 cy=%2250%22 r=%223.4%22 fill=%22%23060A12%22/%3E%3Ccircle cx=%2263%22 cy=%2250%22 r=%223.4%22 fill=%22%23060A12%22/%3E%3C/svg%3E">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Syne:wght@700&display=swap');
 
   :root{
-    color-scheme:light;
-    /* brand palette */
-    --sage:#4A7C6F; --clay:#C4622D; --jasper:#5B7E91; --sand:#E8DCC4; --white:#FFFFFF;
-    /* deeper shades for small text, so it stays readable */
-    --clay-text:#A84F20; --jasper-text:#4C6C7E;
-
-    --bg:var(--sage);
-    --surface:var(--white);
-    --surface-2:#F6F0E4;
-    --line:var(--sand);
-    --text:#22312C;
-    --muted:#55635E;
-    --violet:var(--jasper-text);
-    --violet-dim:var(--jasper);
-    --amber:var(--clay);
-    --claude:#8A4B2A;
-    --openai:#3D6B5F;
-    --gemini:#4C6C7E;
-    --perplexity:#6B5B34;
-    --grok:#505050;
+    color-scheme:dark;
+    --accent:#398CDB;
+    --link:#A0D4FF;
+    --bg:#060A12;
+    --surface:#0E1828;
+    --surface-2:#16243A;
+    --line:#2A3E5A;
+    --text:#E0E8F0;
+    --muted:#A3B3C6;
+    --white:#FFFFFF;
+    --violet:var(--link);
+    --violet-dim:#3F6CA0;
+    --amber:var(--accent);
+    --claude:#E39A6B;
+    --openai:#74BFAC;
+    --gemini:#8FB0F0;
+    --perplexity:#C3A0F0;
+    --grok:#C4C7D0;
   }
 
   *{box-sizing:border-box;}
   html{background:var(--bg);}
   html,body{margin:0;padding:0;}
   body{
-    background:var(--bg);
+    background:
+      radial-gradient(circle at 5% 120px, #1D3859 0, transparent 460px),
+      radial-gradient(circle at 100% 520px, #122F57 0, transparent 460px),
+      radial-gradient(circle at 30% 100%, #1B3F52 0, transparent 420px),
+      var(--bg);
+    background-repeat:no-repeat;
     color:var(--text);
-    font-family:'IBM Plex Mono', monospace;
+    font-family:'Outfit', sans-serif;
     min-height:100vh;
     padding:32px 16px;
   }
@@ -49,14 +53,14 @@
   .masthead{ margin-bottom:28px; position:relative; }
   .about-btn{
     all:unset; cursor:pointer; position:absolute; top:0; right:0;
-    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.08em;
+    font-family:'Outfit', sans-serif; font-size:11px; letter-spacing:0.08em;
     color:var(--muted); border:1px solid var(--line); border-radius:20px;
     padding:6px 14px; transition:color 0.15s ease, border-color 0.15s ease;
   }
   .about-btn:hover{ color:var(--text); border-color:var(--violet); }
 
   .modal-backdrop{
-    display:none; position:fixed; inset:0; background:rgba(34,49,44,0.7);
+    display:none; position:fixed; inset:0; background:rgba(3,6,12,0.8);
     z-index:100; padding:24px 16px; overflow-y:auto;
   }
   .modal-backdrop.open{ display:block; animation:fadeIn 0.2s ease; }
@@ -70,11 +74,11 @@
   }
   .modal-close:hover{ color:var(--text); }
   .modal h2{
-    font-family:'Fraunces', serif; font-weight:500; font-size:24px;
-    color:var(--jasper); margin:0 0 4px 0;
+    font-family:'Syne', sans-serif; font-weight:700; font-size:24px;
+    color:var(--link); margin:0 0 4px 0;
   }
   .modal h3{
-    font-family:'Fraunces', serif; font-weight:500; font-size:15px;
+    font-family:'Syne', sans-serif; font-weight:700; font-size:15px;
     color:var(--violet); margin:20px 0 8px 0;
   }
   .modal p, .modal li{ font-size:13.5px; line-height:1.7; color:var(--text); }
@@ -86,7 +90,7 @@
     color:var(--violet); margin-bottom:8px;
   }
   .title{
-    font-family:'Fraunces', serif; font-weight:500; font-size:28px;
+    font-family:'Syne', sans-serif; font-weight:700; font-size:28px;
     color:var(--white); margin:0 0 8px 0; line-height:1.25;
   }
   .tagline{ font-size:15px; font-weight:500; color:var(--text); line-height:1.5; margin:0 0 8px 0; }
@@ -114,8 +118,8 @@
   @keyframes fadeIn{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
 
   h2.q{
-    font-family:'Fraunces', serif; font-weight:500; font-size:24px;
-    color:var(--jasper); margin:0 0 20px 0; line-height:1.3;
+    font-family:'Syne', sans-serif; font-weight:700; font-size:24px;
+    color:var(--link); margin:0 0 20px 0; line-height:1.3;
   }
   .step-tag{ font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--violet); margin-bottom:10px; }
 
@@ -123,7 +127,7 @@
   button.opt{
     all:unset; box-sizing:border-box; display:flex; align-items:center; gap:14px;
     padding:15px 18px; background:var(--surface-2); border:1px solid var(--line); border-radius:10px;
-    cursor:pointer; font-family:'IBM Plex Mono', monospace; font-size:14px; color:var(--text);
+    cursor:pointer; font-family:'Outfit', sans-serif; font-size:14px; color:var(--text);
     transition:border-color 0.15s ease, transform 0.1s ease;
   }
   button.opt:hover{ border-color:var(--violet); }
@@ -137,9 +141,9 @@
   .back:hover{ color:var(--text); }
 
   /* result */
-  .result-provider{ font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--clay-text); margin-bottom:8px; }
+  .result-provider{ font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--link); margin-bottom:8px; }
   .result-name:focus{ outline:none; }
-  .result-name{ font-family:'Fraunces', serif; font-weight:600; font-size:28px; margin:0 0 14px 0; color:var(--text); line-height:1.2; }
+  .result-name{ font-family:'Syne', sans-serif; font-weight:700; font-size:28px; margin:0 0 14px 0; color:var(--text); line-height:1.2; }
   .result-why{
     font-size:13.5px; line-height:1.65; color:var(--text); background:var(--surface-2);
     border-left:2px solid var(--amber); padding:14px 16px; border-radius:0 8px 8px 0; margin-bottom:12px;
@@ -165,7 +169,7 @@
   .provider-link{ color:inherit; text-decoration:none; border-bottom:1px dotted var(--muted); }
   .provider-link:hover{ border-color:var(--amber); }
   .pricing-link{ color:var(--muted); font-size:10px; text-decoration:none; border-bottom:1px dotted var(--muted); }
-  .pricing-link:hover{ color:var(--clay-text); border-color:var(--amber); }
+  .pricing-link:hover{ color:var(--link); border-color:var(--amber); }
 
   /* chart */
   .chart-label{ font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); margin:18px 0 10px 0; }
@@ -181,14 +185,14 @@
   }
   .fineprint b{ color:var(--text); }
   .methodology-link{
-    all:unset; cursor:pointer; font-size:13px; color:var(--clay-text);
-    border-bottom:1px solid var(--clay);
+    all:unset; cursor:pointer; font-size:13px; color:var(--link);
+    border-bottom:1px solid var(--accent);
   }
-  .methodology-link:hover{ color:var(--clay-text); border-color:var(--amber); }
+  .methodology-link:hover{ color:var(--link); border-color:var(--amber); }
 
   /* reference section */
   .ref-heading{
-    font-family:'Fraunces', serif; font-weight:500; font-size:19px; color:var(--jasper-text);
+    font-family:'Syne', sans-serif; font-weight:700; font-size:19px; color:var(--link);
     margin:0 0 6px 0;
   }
   .ref-sub{ font-size:12px; color:var(--muted); margin-bottom:18px; line-height:1.6; }
@@ -198,24 +202,25 @@
     margin-bottom:8px; display:flex; align-items:center;
   }
   .provider-note{ font-size:11.5px; color:var(--muted); line-height:1.6; margin:2px 0 8px 0; max-width:60ch; }
-  @media (max-width:520px){ .masthead .title{ margin-top:22px; } .card{ padding:18px; } table{ display:block; overflow-x:auto; } }
-  /* header text sits on Sage */
-  .masthead .eyebrow, .masthead .tagline, .masthead .subtitle, .masthead .snapshot-line, .masthead .snapshot-line b{ color:var(--white); }
+  @media (max-width:520px){ .card{ padding:18px; } table{ display:block; overflow-x:auto; } }
+  .masthead .tagline, .masthead .snapshot-line b{ color:var(--white); }
+  .masthead .subtitle, .masthead .snapshot-line{ color:#B8C7D8; }
+  .fox{ display:block; width:60px; height:60px; margin:-6px 0 10px -4px; }
   .masthead .snapshot-line{ font-size:12px; }
   .masthead .about-btn, .masthead .about-btn:hover{ color:var(--white); border-color:var(--white); }
-  .masthead .about-btn:hover{ background:rgba(34,49,44,0.25); }
+  .masthead .about-btn:hover{ background:rgba(160,212,255,0.15); }
   .masthead .about-btn:focus-visible{ outline-color:var(--white); }
-  .bar-track{ background:var(--sand); }
+  .bar-track{ background:var(--line); }
 
   /* beginner result */
   .free-line{ font-size:14px; line-height:1.6; color:var(--text); margin:0 0 16px 0; }
   .btn{
     all:unset; box-sizing:border-box; cursor:pointer; display:inline-block; text-align:center;
-    font-family:'IBM Plex Mono', monospace; font-size:19px; font-weight:700; padding:12px 22px;
-    border-radius:10px; background:var(--clay); color:var(--white);
+    font-family:'Outfit', sans-serif; font-size:19px; font-weight:700; padding:12px 22px;
+    border-radius:10px; background:var(--accent); color:var(--bg);
   }
-  .btn:hover{ background:var(--clay-text); }
-  .btn.quiet{ background:var(--white); color:var(--clay-text); border:2px solid var(--clay); font-size:15px; font-weight:600; }
+  .btn:hover{ background:var(--link); }
+  .btn.quiet{ background:transparent; color:var(--link); border:2px solid var(--accent); font-size:15px; font-weight:600; }
   .btn.quiet:hover{ background:var(--surface-2); }
   .try-label{ font-size:14px; font-weight:600; color:var(--text); margin:24px 0 6px 0; }
   .try-hint{ font-size:13px; color:var(--muted); line-height:1.6; margin:0 0 10px 0; }
@@ -225,16 +230,16 @@
   }
   .notes{ margin:24px 0 0 0; padding:0; list-style:none; }
   .notes li{ font-size:13.5px; line-height:1.65; color:var(--text); padding:12px 0; border-top:1px solid var(--line); }
-  .notes b{ color:var(--clay-text); }
+  .notes b{ color:var(--link); }
   details.more{ margin-top:18px; border-top:1px solid var(--line); padding-top:4px; }
-  details.more > summary{ cursor:pointer; font-size:14px; color:var(--clay-text); padding:12px 0; }
-  details.more > summary:hover{ color:var(--clay-text); }
+  details.more > summary{ cursor:pointer; font-size:14px; color:var(--link); padding:12px 0; }
+  details.more > summary:hover{ color:var(--link); }
   .detail-text{ font-size:13px; line-height:1.65; color:var(--text); margin:6px 0 10px 0; }
   .words dt{ font-size:13px; font-weight:600; color:var(--text); margin-top:10px; }
   .words dd{ font-size:13px; line-height:1.6; color:var(--muted); margin:2px 0 0 0; }
-  :focus-visible, button.opt:focus-visible, .btn:focus-visible, .back:focus-visible, .about-btn:focus-visible, .modal-close:focus-visible, .methodology-link:focus-visible{ outline:2px solid var(--clay-text); outline-offset:3px; }
+  :focus-visible, button.opt:focus-visible, .btn:focus-visible, .back:focus-visible, .about-btn:focus-visible, .modal-close:focus-visible, .methodology-link:focus-visible{ outline:2px solid var(--link); outline-offset:3px; }
 
-  .uc-tag{ color:var(--clay-text); font-size:9px; letter-spacing:0.04em; white-space:nowrap; }
+  .uc-tag{ color:var(--link); font-size:9px; letter-spacing:0.04em; white-space:nowrap; }
   .gaps{ margin:4px 0 0 0; padding-left:18px; }
   .asterisk-note{ font-size:11px; color:var(--muted); margin-top:10px; line-height:1.6; }
 </style>
@@ -244,6 +249,7 @@
 
   <div class="masthead">
     <button class="about-btn" id="aboutBtn">About</button>
+    <svg class="fox" viewBox="0 0 100 100" aria-hidden="true"><path fill="#398CDB" d="M12 8 C12 24 14 32 11 44 C24 48 40 60 50 90 C60 60 76 48 89 44 C86 32 88 24 88 8 C77 13 69 20 63 28 C54 25 46 25 37 28 C31 20 23 13 12 8 Z"/><path fill="#E0E8F0" d="M11 44 C17 62 34 74 50 90 C42 64 28 50 11 44 Z M89 44 C83 62 66 74 50 90 C58 64 72 50 89 44 Z"/><path fill="#060A12" d="M18 17 C19 25 20 30 19 36 C23 32 27 30 31 29 C27 24 23 20 18 17 Z M82 17 C81 25 80 30 81 36 C77 32 73 30 69 29 C73 24 77 20 82 17 Z M45 82 C48 79 52 79 55 82 L50 90 Z"/><circle cx="37" cy="50" r="3.4" fill="#060A12"/><circle cx="63" cy="50" r="3.4" fill="#060A12"/></svg>
     <div class="eyebrow">Which AI When</div>
     <h1 class="title">New to AI? Find out where to start.</h1>
     <div class="tagline">A beginner's guide to choosing an AI tool.</div>
