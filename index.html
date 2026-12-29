@@ -239,7 +239,6 @@
   .words dd{ font-size:15px; line-height:1.6; color:var(--muted); margin:2px 0 0 0; }
   :focus-visible, button.opt:focus-visible, .btn:focus-visible, .back:focus-visible, .about-btn:focus-visible, .modal-close:focus-visible, .methodology-link:focus-visible{ outline:2px solid var(--link); outline-offset:3px; }
 
-  .uc-tag{ color:var(--link); font-size:12px; letter-spacing:0.04em; white-space:nowrap; }
   .gaps{ margin:4px 0 0 0; padding-left:18px; }
   .asterisk-note{ font-size:13px; color:var(--muted); margin-top:10px; line-height:1.6; }
 </style>
@@ -370,7 +369,7 @@
         <dt>$ / $$ / $$$</dt><dd>Cheaper to more expensive. For models, this uses the price developers pay per million tokens of output: $ is under $10, $$ is $10 to $20, and $$$ is more. App-only features go by the plan they need.</dd>
         <dt>🌍</dt><dd>The lightest choice that should still do the job. It is a judgment call, since companies don't publish energy use for each question.</dd>
         <dt>✓ FREE</dt><dd>Included in a free plan, with limits.</dd>
-        <dt>? FREE and ⚠ UNCONFIRMED</dt><dd>We couldn't confirm this, or our sources disagreed. Check with the company.</dd>
+        <dt>No ✓ FREE</dt><dd>It may need a paid plan, or the company's pages weren't clear. Check the current plan before you pay.</dd>
       </dl>
 
       <h3>Where the facts came from</h3>
@@ -385,12 +384,12 @@
 <script>
   const PCOLOR = { Claude:'var(--claude)', OpenAI:'var(--openai)', Gemini:'var(--gemini)', Perplexity:'var(--perplexity)', Grok:'var(--grok)' };
 
-  // free: true = confirmed on the provider's free plan; '?' = could not confirm
-  // uc: reason this entry is tagged UNCONFIRMED
+  // free: true = confirmed on the provider's free plan; '?' = could not confirm (shown without a FREE mark)
+  // uc: something to check; shown as a plain sentence in the model tables
   const UC_GEM_THINK = "Google's help page ties Deep Think to the Ultra plan; other reports say Pro has it too";
   const UC_ASTRA = "Rolling out in stages since Dec 11, 2026; access in regular chat on Plus may vary";
-  const UC_DR = "Could not confirm which model or plan limits currently apply";
-  const UC_COUNCIL = "Max plan confirmed; Perplexity's pages disagree on whether Pro also gets it in Computer";
+  const UC_DR = "Check the company's site for the current limits";
+  const UC_COUNCIL = "Included with Max; Perplexity's pages disagree on whether Pro also gets it in Computer";
 
   const UC_GROK = "Grok's help pages disagree on whether free accounts get this model";
 
@@ -590,7 +589,7 @@
     table: [
       {provider:'Claude', model:'Haiku 5.5', ctxLabel:'1M', ctxK:1000, price:'from $0.10 / $0.50', note:'Fast, very cheap, high volume'},
       {provider:'OpenAI', model:'GPT-6 Luna', ctxLabel:'~1.05M', ctxK:1050, price:'$0.10 / $0.50', note:'Free-plan default in ChatGPT'},
-      {provider:'Gemini', model:'Gemini 3.5 Flash-Lite', ctxLabel:'~1M', ctxK:1000, price:'$0.30 / $2.50', note:'Low latency, high volume', uc:'Could not confirm its exact context window'},
+      {provider:'Gemini', model:'Gemini 3.5 Flash-Lite', ctxLabel:'~1M', ctxK:1000, price:'$0.30 / $2.50', note:'Low latency, high volume', uc:'Context size is approximate'},
       {provider:'Perplexity', model:'Search', ctxLabel:'—', ctxK:0, price:'Free plan', note:'Answers with links to web sources'},
       {provider:'Grok', model:'Grok 4.7', ctxLabel:'500K', ctxK:500, price:'$2 / $6', note:'Handy if you already use X', uc:UC_GROK}
     ]
@@ -615,7 +614,7 @@
       prompt:"Act as a demanding editor. Here is [my speech for a retirement party]. First list its three biggest weaknesses. Then ask me what you need to know to fix them. My text: [paste it here]",
       backup:"ChatGPT, for a second opinion.", paid:"Claude's strongest model, Fable, needs a pricier plan or extra credits. Opus comes with the Pro plan (about $20 a month) and is a good step before that.", tip:TIP_FACTS },
     'build.draft': { app:'Gemini', why:"Gemini is quick, so you can try an idea, change it and try again.",
-      free:"There is a free plan. We couldn't confirm which model free accounts get.",
+      free:"There is a free plan. Check the company's site for which model it includes.",
       prompt:"I'm a beginner. Make me [a web page with a packing checklist I can tick off]. Put everything in one file, and tell me step by step how to save it and open it.",
       backup:"Claude, which also has a free plan. The two are close.", paid:"you can skip it for this.", tip:TIP_CODE },
     'build.final': { app:'Claude', why:"Claude is good at planning a project and explaining the code it writes.",
@@ -647,11 +646,11 @@
       prompt:"Explain [the pros and cons of heat pumps in cold climates]. Use at least four trustworthy sources, link to each one, and tell me where they disagree.",
       backup:"Claude, which can also search the web on its free plan.", paid:"Perplexity's Pro plan allows more of the deeper searches.", tip:TIP_LINKS },
     'research.exhaustive': { app:'Perplexity', why:"Perplexity has a Deep Research option that reads many sources and writes a report.",
-      free:"You can start free, but Deep Research may need a paid plan. We couldn't confirm the current limits.",
+      free:"You can start free, but Deep Research may need a paid plan. Check the company's site for the current limits.",
       prompt:"Write a report on [how my town could pay for a new library]. Cover the background, the main choices, the costs and the arguments on each side. Link to every source, and list what you couldn't find.",
       backup:"ChatGPT, which has a similar research tool.", paid:"try one report first, if your free plan allows it.", tip:TIP_LINKS },
     'research.buzz': { app:'Grok', why:"Grok can search public posts on X, so it is useful for seeing what people are talking about today.",
-      free:"There is a free plan with limited use. We couldn't confirm how much X searching it includes.",
+      free:"There is a free plan with limited use. Check Grok's site for how much X searching it includes.",
       prompt:"What are people on X saying today about [the new downtown parking rules]? Sum up the main views on each side, link to example posts, and mark anything you can't confirm.",
       backup:"Perplexity, if you want news articles and official sources.", paid:"you can skip it for this. Plans start at $8 a month.", tip:"posts can be false, joking or from fake accounts. Check a news site or official source before you repeat anything." },
     'quick': { app:'ChatGPT', why:"All five tools do this well. ChatGPT is an easy one to begin with. If you already use another, stay with it.",
@@ -695,10 +694,6 @@
     return {label:'Limited fit', pct:32};
   }
 
-  function ucTag(reason){
-    return reason ? ` <span class="uc-tag" title="${reason}">⚠ UNCONFIRMED</span>` : '';
-  }
-
   function renderFits(fits){
     const area = document.getElementById('fitArea');
     if(!fits || !fits.length){ area.innerHTML = ''; return; }
@@ -708,13 +703,14 @@
       const isTop = i===0 || f.score===sorted[0].score;
       const band = bandFor(f.score);
       const eco = f.eco ? ' <span title="Lightest choice that should still do this job">🌍</span>' : '';
-      const free = f.free === '?' ? ' <span class="uc-tag" title="Could not confirm whether this is on the free plan">? FREE</span>' : f.free ? ' <span style="color:var(--openai); font-size:12px; letter-spacing:0.04em;" title="Usable on this provider\'s free tier (with usage limits)">✓ FREE</span>' : '';
+      const free = f.free === true ? ' <span style="color:var(--openai); font-size:12px; letter-spacing:0.04em;" title="Usable on this provider\'s free tier (with usage limits)">✓ FREE</span>' : '';
       html += `<div class="bar-row">
-        <div class="bar-name">${f.provider} — ${f.model}${eco}${free}${ucTag(f.uc)}</div>
+        <div class="bar-name">${f.provider} — ${f.model}${eco}${free}</div>
         <div class="bar-track"><div class="bar-fill" style="width:${band.pct}%; background:${isTop ? 'var(--amber)' : providerVar(f.provider)}; ${isTop?'':'opacity:0.75;'}"></div></div>
         <div class="bar-val">${band.label}</div>
       </div>`;
     });
+    if(fits.some(f=>f.free !== true)) html += `<div class="provider-note">No FREE mark? It may need a paid plan. Check the company's site before you pay.</div>`;
     area.innerHTML = html;
   }
 
@@ -788,7 +784,7 @@
         <td>${r.model}</td>
         <td>${r.ctxLabel}</td>
         <td>${tierText}${links.pricing ? ` <a href="${links.pricing}" target="_blank" rel="noopener" class="pricing-link">pricing ↗</a>` : ''}</td>
-        <td class="note-col">${r.note}${r.uc ? `<br>${ucTag(r.uc)} ${r.uc}.` : ''}</td>
+        <td class="note-col">${r.note}${r.uc ? `. ${r.uc}.` : ''}</td>
       </tr>`;
     });
     t.innerHTML = html;
@@ -907,7 +903,7 @@
       color:'var(--gemini)',
       note:'Context sizes below are for developers. In the Gemini app, Google lists 32K without a plan, 128K on AI Plus, and 1M on AI Pro and Ultra. Carbon and Neon have no free API tier.',
       gaps:[
-        'Which model free Gemini app users get. Reports disagree, so Gemini entries show "? FREE".',
+        'Which model free Gemini app users get. Reports disagree, so some Gemini entries have no FREE mark.',
         'Which plans include Deep Think. Google\'s help page says Ultra only; some reports say Pro too.',
         'Which model Gemini Deep Research uses now.',
         'The exact context window for 3.5 Flash-Lite.'
@@ -916,7 +912,7 @@
         {model:'Gemini Carbon', ctx:'~1M', price:'$4 / $20', note:'Top reasoning model in the Gemini 4 family'},
         {model:'Gemini 4 Neon', ctx:'~1M', price:'$3 / $15', note:'Middle of the lineup; included in the AI Pro plan'},
         {model:'Gemini Helium', ctx:'~1M', price:'$1.50 / $7.50', note:'Fast, high-volume model; launched Dec 18, 2026'},
-        {model:'Gemini 3.5 Flash-Lite', ctx:'~1M', price:'$0.30 / $2.50', note:'Lightest option listed here', uc:'Could not confirm its exact context window'},
+        {model:'Gemini 3.5 Flash-Lite', ctx:'~1M', price:'$0.30 / $2.50', note:'Lightest option listed here', uc:'Context size is approximate'},
         {model:'Gemini Deep Think', ctx:'—', price:'Ultra plan', note:'Extra-deep reasoning mode in the app', uc:UC_GEM_THINK}
       ]
     },
@@ -925,7 +921,7 @@
       note:'Different by design: answers come with citations to their sources. This list now uses the names you see in the app. The older Sonar Pro, Sonar Reasoning Pro and Sonar Deep Research were developer names, and Perplexity ended support for that service on Sep 27, 2026.',
       gaps:[
         'Current Deep Research limits. Perplexity\'s help pages disagree.',
-        'Whether Pro subscribers get Model Council. Max is confirmed.',
+        'Whether Pro subscribers get Model Council. Max includes it.',
         'Whether you\'ll see "Search" or the newer "Instant" label; the change is rolling out gradually.'
       ],
       rows:[
@@ -943,7 +939,7 @@
       gaps:[
         'Which model free accounts get. Grok\'s help pages disagree.',
         'How much X searching the free plan includes.',
-        'When the next model, Grok 4.8, will arrive. Early scores have been posted, but we found no confirmed release.'
+        'When the next model, Grok 4.8, will arrive. Early scores have been posted, but we found no release yet.'
       ],
       rows:[
         {model:'Grok 4.7', ctx:'500K', price:'$2 / $6', note:'Current main model', uc:UC_GROK}
@@ -971,11 +967,11 @@
       p.rows.forEach(r=>{
         const tier = priceTier(r.model);
         const tierText = tier === 'restricted' ? 'Restricted' : tier;
-        html += `<tr><td>${r.model}</td><td>${r.ctx}</td><td>${tierText}</td><td class="note-col">${r.note}${r.uc ? `<br>${ucTag(r.uc)} ${r.uc}.` : ''}</td></tr>`;
+        html += `<tr><td>${r.model}</td><td>${r.ctx}</td><td>${tierText}</td><td class="note-col">${r.note}${r.uc ? `. ${r.uc}.` : ''}</td></tr>`;
       });
       html += `</table>`;
       if(p.gaps && p.gaps.length){
-        html += `<div class="provider-note"><span class="uc-tag">⚠ Not confirmed</span><ul class="gaps">${p.gaps.map(g=>`<li>${g}</li>`).join('')}</ul></div>`;
+        html += `<div class="provider-note"><b>Check these on the company's site before you pay:</b><ul class="gaps">${p.gaps.map(g=>`<li>${g}</li>`).join('')}</ul></div>`;
       }
       html += `</div>`;
     });
