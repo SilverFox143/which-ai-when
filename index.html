@@ -202,10 +202,10 @@
   @media (max-width:520px){ .card{ padding:18px; } table{ display:block; overflow-x:auto; } }
   .masthead .tagline, .masthead .snapshot-line b{ color:var(--white); }
   .masthead .subtitle, .masthead .snapshot-line{ color:#E8F0FA; }
-  /* app name: sized to fill the column, with the fox sitting on the last letters */
-  .brand{ container-type:inline-size; position:relative; margin:0 0 18px; padding-top:62px; pointer-events:none; }
+  /* app name: sized to fill the column, with the fox peeking out from behind the h and the A */
+  .brand{ container-type:inline-size; isolation:isolate; position:relative; margin:0 0 18px; padding-top:62px; pointer-events:none; }
   .brand-name{ font-family:'Bagel Fat One','Arial Rounded MT Bold','Outfit',sans-serif; font-weight:400; font-size:14.6cqw; line-height:1; white-space:nowrap; color:#FFD83D; text-shadow:0 3px 4px rgba(3,10,24,0.55); }
-  .fox{ position:absolute; right:2.6cqw; bottom:7.9cqw; width:clamp(40px,8.4cqw,60px); height:auto; filter:drop-shadow(0 1.5px 1.5px rgba(3,10,24,0.6)); }
+  .fox{ position:absolute; left:43.4%; transform:translateX(-50%); bottom:5.6cqw; z-index:-1; width:clamp(48px,10.5cqw,76px); height:auto; filter:drop-shadow(0 1.5px 1.5px rgba(3,10,24,0.6)); }
   .masthead .snapshot-line{ font-size:14px; }
   .masthead .about-btn, .masthead .about-btn:hover{ color:var(--white); border-color:var(--white); }
   .masthead .about-btn:hover{ background:rgba(160,212,255,0.15); }
