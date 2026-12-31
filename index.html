@@ -252,7 +252,7 @@
     <h1 class="title">New to AI? Find out where to start.</h1>
     <div class="tagline">A beginner's guide to choosing an AI tool.</div>
     <div class="subtitle">Tap what you need help with. You'll get one place to start for free and a first message to paste in.</div>
-    <div class="snapshot-line">Last checked: <b>Dec 28, 2026</b></div>
+    <div class="snapshot-line">Last checked: <b>Dec 31, 2026</b></div>
   </div>
 
   <div class="card">
@@ -333,7 +333,7 @@
   <div class="card">
     <details class="more" style="margin-top:0; border-top:0; padding-top:0;">
       <summary>See every model we compared</summary>
-      <div class="ref-sub">Last checked Dec 28, 2026. $ is cheapest and $$$ costs the most. Prices change often, so use the pricing links for today's numbers.</div>
+      <div class="ref-sub">Last checked Dec 31, 2026. $ is cheapest and $$$ costs the most. Prices change often, so use the pricing links for today's numbers.</div>
       <div id="referenceArea"></div>
     </details>
   </div>
@@ -343,7 +343,7 @@
     <div class="modal">
       <button class="modal-close" id="aboutClose">✕</button>
       <h2>About Which AI When</h2>
-      <p class="dim">Last checked December 28, 2026</p>
+      <p class="dim">Last checked December 31, 2026</p>
 
       <h3>What it does</h3>
       <p>You answer two short questions. It suggests one of five AI tools to try first: Claude, ChatGPT, Gemini, Perplexity or Grok. All five have a free plan, though you may need to sign up.</p>
@@ -373,7 +373,7 @@
       </dl>
 
       <h3>Where the facts came from</h3>
-      <p>Claude's models and prices were read on Anthropic's website. Claude's plan details, and everything about ChatGPT, Gemini, Perplexity and Grok, came from web search summaries, mostly of the companies' pages. This changes often, so check the company's site before you pay for anything.</p>
+      <p>Claude's and Grok's models and developer prices were read on the companies' websites. Plan details, and everything about ChatGPT, Gemini and Perplexity, came from web search summaries of company pages and other sites. This changes often, so check the company's site before you pay for anything.</p>
 
       <p class="dim">This page runs in your browser. It doesn't save or send your answers. It does load its fonts from Google.</p>
     </div>
@@ -386,8 +386,8 @@
 
   // free: true = confirmed on the provider's free plan; '?' = could not confirm (shown without a FREE mark)
   // uc: something to check; shown as a plain sentence in the model tables
-  const UC_GEM_THINK = "Google's help page ties Deep Think to the Ultra plan; other reports say Pro has it too";
-  const UC_ASTRA = "Rolling out in stages since Dec 11, 2026; access in regular chat on Plus may vary";
+  const UC_CARBON = "In the Gemini app, Carbon needs the AI Ultra plan";
+  const UC_ASTRA = "Needs a paid plan, Plus or higher. It is still reaching regular chat, so on some accounts it only shows under Work or Codex";
   const UC_DR = "Check the company's site for the current limits";
   const UC_COUNCIL = "Included with Max; Perplexity's pages disagree on whether Pro also gets it in Computer";
 
@@ -406,7 +406,7 @@
           fits:[
             {provider:'Claude', model:'Sonnet 5.6', score:95, free:true},
             {provider:'OpenAI', model:'GPT-6.2 Sol', score:88},
-            {provider:'Gemini', model:'Gemini Helium', score:82, free:'?'},
+            {provider:'Gemini', model:'Gemini Helium', score:82, free:true},
             {provider:'OpenAI', model:'GPT-6 Luna', score:75, free:true},
             {provider:'Claude', model:'Haiku 5.5', score:65, eco:true, free:true}
           ] },
@@ -423,7 +423,7 @@
             {provider:'Claude', model:'Fable 5.2', score:95},
             {provider:'OpenAI', model:'GPT-6.3 Astra', score:90, uc:UC_ASTRA},
             {provider:'Claude', model:'Opus 5.6', score:85, eco:true},
-            {provider:'Gemini', model:'Gemini Deep Think', score:82, uc:UC_GEM_THINK},
+            {provider:'Gemini', model:'Gemini Carbon', score:82, uc:UC_CARBON},
             {provider:'OpenAI', model:'GPT-6.2 Sol', score:74}
           ] }
       },
@@ -446,7 +446,7 @@
       results: {
         draft: { provider:'Gemini', model:'Gemini Helium', why:"Google's fast, lower-cost model, good for quick changes. It launched Dec 18, 2026, so this is a close call.", alt:'Claude Sonnet 5.6 is equally strong if you\'re already working inside Claude Code.',
           fits:[
-            {provider:'Gemini', model:'Gemini Helium', score:94, eco:true, free:'?'},
+            {provider:'Gemini', model:'Gemini Helium', score:94, eco:true, free:true},
             {provider:'Claude', model:'Sonnet 5.6', score:92, free:true},
             {provider:'OpenAI', model:'GPT-6 Luna', score:82, free:true},
             {provider:'Gemini', model:'Gemini 3.5 Flash-Lite', score:68, free:'?'},
@@ -492,23 +492,23 @@
           fits:[
             {provider:'Claude', model:'Sonnet 5.6', score:93, free:true},
             {provider:'OpenAI', model:'GPT-6.2 Sol', score:88},
-            {provider:'Gemini', model:'Gemini Helium', score:86, eco:true, free:'?'},
+            {provider:'Gemini', model:'Gemini Helium', score:86, eco:true, free:true},
             {provider:'Perplexity', model:'Pro Search', score:72, free:true},
             {provider:'OpenAI', model:'GPT-6 Luna', score:70, free:true},
             {provider:'Grok', model:'Grok 4.7', score:62, free:'?'}
           ] },
-        final: { provider:'Claude', model:'Claude Opus 5.6', why:"Good at careful reasoning with many steps.", alt:'Gemini Deep Think is a strong alternative for research-grade problems, if your plan includes it.',
+        final: { provider:'Claude', model:'Claude Opus 5.6', why:"Good at careful reasoning with many steps.", alt:'Gemini Carbon is a strong alternative for the hardest problems, but in the Gemini app it needs the AI Ultra plan.',
           fits:[
             {provider:'Claude', model:'Opus 5.6', score:94},
-            {provider:'Gemini', model:'Gemini Deep Think', score:90, uc:UC_GEM_THINK},
+            {provider:'Gemini', model:'Gemini Carbon', score:90, uc:UC_CARBON},
             {provider:'OpenAI', model:'GPT-6.3 Astra', score:88, uc:UC_ASTRA},
             {provider:'Claude', model:'Sonnet 5.6', score:82, eco:true, free:true},
             {provider:'Perplexity', model:'Pro Search', score:70, free:true}
           ] },
-        max: { provider:'Multiple', model:'No clear winner', why:"Claude Fable 5.2, Gemini's Deep Think mode, and GPT-6.3 Astra are the top choices for hard problems. We found no clear leader.", alt:'Perplexity\'s Model Council (Max plan) asks several models at once and shows where they disagree.',
+        max: { provider:'Multiple', model:'No clear winner', why:"Claude Fable 5.2, Gemini Carbon, and GPT-6.3 Astra are the top choices for hard problems. We found no clear leader.", alt:'Perplexity\'s Model Council (Max plan) asks several models at once and shows where they disagree.',
           fits:[
             {provider:'Claude', model:'Fable 5.2', score:93},
-            {provider:'Gemini', model:'Gemini Deep Think', score:92, uc:UC_GEM_THINK},
+            {provider:'Gemini', model:'Gemini Carbon', score:92, uc:UC_CARBON},
             {provider:'OpenAI', model:'GPT-6.3 Astra', score:92, uc:UC_ASTRA},
             {provider:'Perplexity', model:'Model Council', score:88, uc:UC_COUNCIL},
             {provider:'Claude', model:'Opus 5.6', score:84, eco:true}
@@ -518,7 +518,6 @@
         {provider:'Claude', model:'Opus 5.6', ctxLabel:'1M', ctxK:1000, price:'$4 / $20', note:'Careful multi-step reasoning'},
         {provider:'Claude', model:'Fable 5.2', ctxLabel:'1M', ctxK:1000, price:'$8 / $40', note:'Hardest reasoning problems'},
         {provider:'Gemini', model:'Gemini Carbon', ctxLabel:'~1M', ctxK:1000, price:'$4 / $20', note:'Google\'s top reasoning model'},
-        {provider:'Gemini', model:'Gemini Deep Think', ctxLabel:'—', ctxK:0, price:'Ultra plan', note:'Extra-deep mode for research-grade problems', uc:UC_GEM_THINK},
         {provider:'OpenAI', model:'GPT-6.3 Astra', ctxLabel:'~1.05M', ctxK:1050, price:'$8 / $40', note:'Hardest reasoning problems', uc:UC_ASTRA},
         {provider:'Perplexity', model:'Model Council', ctxLabel:'—', ctxK:0, price:'Included with Max ($200/mo)', note:'Runs several models in parallel, surfaces disagreement', uc:UC_COUNCIL}
       ]
@@ -535,7 +534,7 @@
         quick: { provider:'Perplexity', model:'Perplexity Search', why:"Fast, and its answers link to their sources so you can check them.", alt:'Perplexity is merging Search into a new layout, so you may see this labeled "Instant" instead.',
           fits:[
             {provider:'Perplexity', model:'Search', score:95, eco:true, free:true},
-            {provider:'Gemini', model:'Gemini Helium (web)', score:82, free:'?'},
+            {provider:'Gemini', model:'Gemini Helium (web)', score:82, free:true},
             {provider:'OpenAI', model:'GPT-6 Luna (web)', score:80, free:'?'},
             {provider:'Claude', model:'Sonnet 5.6 (web search)', score:78, free:true},
             {provider:'Grok', model:'Grok 4.7 (web)', score:75, free:'?'}
@@ -560,7 +559,7 @@
           fits:[
             {provider:'Grok', model:'Grok 4.7 (X and web)', score:92, free:'?'},
             {provider:'Perplexity', model:'Search', score:80, free:true},
-            {provider:'Gemini', model:'Gemini Helium (web)', score:76, free:'?'},
+            {provider:'Gemini', model:'Gemini Helium (web)', score:76, free:true},
             {provider:'OpenAI', model:'GPT-6 Luna (web)', score:75, free:'?'},
             {provider:'Claude', model:'Sonnet 5.6 (web search)', score:74, free:true}
           ] }
@@ -614,7 +613,7 @@
       prompt:"Act as a demanding editor. Here is [my speech for a retirement party]. First list its three biggest weaknesses. Then ask me what you need to know to fix them. My text: [paste it here]",
       backup:"ChatGPT, for a second opinion.", paid:"Claude's strongest model, Fable, needs a pricier plan or extra credits. Opus comes with the Pro plan (about $20 a month) and is a good step before that.", tip:TIP_FACTS },
     'build.draft': { app:'Gemini', why:"Gemini is quick, so you can try an idea, change it and try again.",
-      free:"There is a free plan. Check the company's site for which model it includes.",
+      free:"There is a free plan. Gemini picks the model for you.",
       prompt:"I'm a beginner. Make me [a web page with a packing checklist I can tick off]. Put everything in one file, and tell me step by step how to save it and open it.",
       backup:"Claude, which also has a free plan. The two are close.", paid:"you can skip it for this.", tip:TIP_CODE },
     'build.final': { app:'Claude', why:"Claude is good at planning a project and explaining the code it writes.",
@@ -750,7 +749,6 @@
     'GPT-6.2 Sol':'$$',
     'GPT-6 Luna':'$',
     'ChatGPT Work (agent)':'$$',
-    'Gemini Deep Think':'$$$',
     'Gemini Carbon':'$$',
     'Gemini 4 Neon':'$$',
     'Gemini Helium':'$',
@@ -759,7 +757,6 @@
     'Pro Search':'$$',
     'Deep Research':'$$',
     'Model Council':'$$$',
-    'Sonar (API)':'$',
     'Hydra 1 Flash (API)':'$',
     'Grok 4.7':'$'
   };
@@ -888,7 +885,7 @@
       color:'var(--openai)',
       note:'ChatGPT is the app; the GPT-6 family are the models inside it. Free and Go plans run GPT-6 Luna. Sol and Astra are what paid plans and the API unlock.',
       gaps:[
-        'Who has GPT-6.3 Astra today. It was announced Dec 11, 2026 and is reaching paid plans in stages.',
+        'Whether GPT-6.3 Astra shows in your regular chat yet. Paid plans from Plus up include it, but it is arriving in stages.',
         'Which model and plan limits ChatGPT\'s deep research uses now.',
         'Whether web search is unlimited on the free plan.'
       ],
@@ -901,10 +898,9 @@
     },
     Gemini: {
       color:'var(--gemini)',
-      note:'Context sizes below are for developers. In the Gemini app, Google lists 32K without a plan, 128K on AI Plus, and 1M on AI Pro and Ultra. Carbon and Neon have no free API tier.',
+      note:'Context sizes below are for developers. In the Gemini app, Google lists 32K without a plan, 128K on AI Plus, and 1M on AI Pro and Ultra. Free accounts get Helium some of the time, AI Pro adds Neon, and only AI Ultra adds Carbon. Google no longer lists Deep Think, its older extra-deep mode. Carbon and Neon have no free API tier.',
       gaps:[
-        'Which model free Gemini app users get. Reports disagree, so some Gemini entries have no FREE mark.',
-        'Which plans include Deep Think. Google\'s help page says Ultra only; some reports say Pro too.',
+        'Which model answers you on the free plan. Gemini picks Helium or a lighter model for each question, and you can\'t choose.',
         'Which model Gemini Deep Research uses now.',
         'The exact context window for 3.5 Flash-Lite.'
       ],
@@ -912,15 +908,14 @@
         {model:'Gemini Carbon', ctx:'~1M', price:'$4 / $20', note:'Top reasoning model in the Gemini 4 family'},
         {model:'Gemini 4 Neon', ctx:'~1M', price:'$3 / $15', note:'Middle of the lineup; included in the AI Pro plan'},
         {model:'Gemini Helium', ctx:'~1M', price:'$1.50 / $7.50', note:'Fast, high-volume model; launched Dec 18, 2026'},
-        {model:'Gemini 3.5 Flash-Lite', ctx:'~1M', price:'$0.30 / $2.50', note:'Lightest option listed here', uc:'Context size is approximate'},
-        {model:'Gemini Deep Think', ctx:'—', price:'Ultra plan', note:'Extra-deep reasoning mode in the app', uc:UC_GEM_THINK}
+        {model:'Gemini 3.5 Flash-Lite', ctx:'~1M', price:'$0.30 / $2.50', note:'Lightest option listed here', uc:'Context size is approximate'}
       ]
     },
     Perplexity: {
       color:'var(--perplexity)',
       note:'Different by design: answers come with citations to their sources. This list now uses the names you see in the app. The older Sonar Pro, Sonar Reasoning Pro and Sonar Deep Research were developer names, and Perplexity ended support for that service on Sep 27, 2026.',
       gaps:[
-        'Current Deep Research limits. Perplexity\'s help pages disagree.',
+        'Current Deep Research limits. One Perplexity help page lists one a month on the free plan, and another says it needs a paid plan.',
         'Whether Pro subscribers get Model Council. Max includes it.',
         'Whether you\'ll see "Search" or the newer "Instant" label; the change is rolling out gradually.'
       ],
@@ -929,7 +924,6 @@
         {model:'Pro Search', ctx:'—', price:'Limited on Free, more on Pro', note:'More sources per question'},
         {model:'Deep Research', ctx:'—', price:'Pro and Max plans', note:'Long, report-style answers', uc:UC_DR},
         {model:'Model Council', ctx:'—', price:'Included with Max ($200/mo)', note:'Runs several models in parallel and compares them', uc:UC_COUNCIL},
-        {model:'Sonar (API)', ctx:'—', price:'$0.25 / $2.50', note:'For developers'},
         {model:'Hydra 1 Flash (API)', ctx:'~1M', price:'$0.15 / $0.50', note:'For developers; added Dec 16, 2026'}
       ]
     },
@@ -939,7 +933,7 @@
       gaps:[
         'Which model free accounts get. Grok\'s help pages disagree.',
         'How much X searching the free plan includes.',
-        'When the next model, Grok 4.8, will arrive. Early scores have been posted, but we found no release yet.'
+        'When Grok 5 will arrive. A small group of invited testers has it as of Dec 31, 2026, but there is no public release date.'
       ],
       rows:[
         {model:'Grok 4.7', ctx:'500K', price:'$2 / $6', note:'Current main model', uc:UC_GROK}
